@@ -1404,6 +1404,27 @@ table.audit td{font-size:12.5px}
 .sp-b i{height:8px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden}.sp-b em{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 50%,#8FA2FF),var(--tc))}
 .sp-b b{font-family:'IBM Plex Mono',monospace;text-align:right}.sp-b small{color:var(--muted);font-size:11px}
 @media (max-width:560px){ .sp-b{grid-template-columns:90px minmax(0,1fr) 40px} .sp-b small{display:none} .dos-l{grid-template-columns:1fr} .h2h-r{grid-template-columns:52px minmax(0,1fr) auto minmax(0,1fr)} .h2h-r .note:last-child{display:none} }
+/* ===== kickoff windows, chronological schedule, hit dots ===== */
+.gview{margin:0 0 10px;display:inline-flex}
+.grp.chrono .slot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.grp.chrono .slot.day{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}.grp.chrono .slot.day b{font:800 18px var(--f-display);text-transform:uppercase;letter-spacing:.03em}
+.grp.chrono .slot.live b{color:#FF6B7A}
+.slot-b{margin-left:auto;font:700 11.5px var(--f-body);padding:5px 10px;border-radius:999px;border:1px solid rgba(255,212,59,.45);background:rgba(255,212,59,.1);color:var(--ink);cursor:pointer;transition:background .15s,transform .12s}
+.slot-b:hover{background:var(--sun,#FFD43B);color:#0D1330}.slot-b:active{transform:scale(.95)}
+.wins .win{margin-bottom:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(160deg,rgba(255,212,59,.07),transparent 40%),var(--panel);border:1px solid var(--line);position:relative}
+.win::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(180deg,var(--sun,#FFD43B),var(--acc,#4C6BFF))}
+.win-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.win-t b{display:block;font:800 22px/1 var(--f-display);text-transform:uppercase}.win-t small{font-size:12px;color:var(--muted)}
+.win-lg{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.win-lg a{display:inline-flex;gap:1px}.win-lg i{font-style:normal;color:var(--muted)}
+.wt-l{margin:8px 0;padding:0;list-style:none;counter-reset:wt;display:flex;flex-direction:column;gap:5px}
+.wt-l li{counter-increment:wt;display:grid;grid-template-columns:22px auto 78px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.035);box-shadow:inset 3px 0 0 var(--ch,#4C6BFF);font-size:13px}
+.wt-l li::before{content:counter(wt);font:700 11px 'IBM Plex Mono',monospace;color:var(--muted);text-align:center}
+.wt-g a{color:var(--soft);text-decoration:none;font:600 11.5px 'IBM Plex Mono',monospace}.wt-l b{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wt-l small{color:var(--muted);font-size:11.5px;white-space:nowrap}
+.wt-f{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.1)}
+.wt-o b{display:block;font:800 22px/1 var(--f-display);color:var(--sun,#FFD43B)}.wt-o small{font-size:11.5px;color:var(--muted)}
+.wt .sd-add{--t1:#FFD43B}
+@media (max-width:640px){ .wt-l li{grid-template-columns:18px auto minmax(0,1fr) auto} .wt-l .wt-g,.wt-l small{display:none} .slot-b{margin-left:0} }
+.hdots{display:inline-flex;gap:3px;align-items:center;margin-right:6px}.hdots i{width:7px;height:7px;border-radius:50%;background:#FF5A6E;opacity:.75}.hdots i.h{background:#2BD48A;opacity:1}
 </style>
 </head>
 <body>
@@ -4105,6 +4126,91 @@ function soccerRadar(R){
   return `${t('home')}${t('away')}<div class="note">Per-90 numbers are his raw rates; NP's chances use shrunk rates so a lucky small sample doesn't run away.</div>`;
 }
 
+/* ============================ KICKOFF WINDOWS · games that start together, one pick from each ============================
+   Games are clustered by start time (within 20 minutes, same New York date). For every window with two or more
+   researched games, NP builds several tickets with exactly one leg per game. Different games are independent, so the
+   combined chance is the product of the legs; nothing on the Stay Away list is ever used. */
+const WIN_BUILDS = {};
+function npWindows(list){
+  const pre = list.filter(g => g.state === 'pre' && isPlayable(g) && g.status !== 'suspended').sort((a, b) => Date.parse(a.date) - Date.parse(b.date)), out = [];
+  for (const g of pre){ const t = Date.parse(g.date), d = getLocalGameDate(g.date), w = out[out.length - 1];
+    if (w && w.day === d && t - w.t0 <= 20*60e3) w.games.push(g); else out.push({ t0:t, day:d, games:[g] }); }
+  for (const w of out) w.key = 'w' + w.t0;
+  return out;
+}
+const WIN_OPTS = [
+  ['np', '🧭', "NP's Calls", 'NP\'s side in every game, at a price that isn\'t short'],
+  ['safe', '🛡️', 'Safest Path', 'the most likely bet in each game'],
+  ['props', '🏃', 'Prop Relay', 'the strongest player prop in each game'],
+  ['value', '💎', 'Value Run', 'the biggest edge over a real price in each game'],
+  ['swing', '🎯', 'Big Swing', 'a plus-money shot from each game'],
+];
+function winLegFor(R, kind, avoid){
+  const g = R.g, ok = c => c && !avoid.has(g.id + '|' + c.label) && !c.noPath && c.p > 0 && c.p < 1;
+  if (kind === 'np'){ const N = R.np; if (!N?.bestWay || N.pick.side === 'draw' || N.rec?.code === 'pass' || N.bestWay.ev < -0.06 || !ok(N.bestWay)) return null; return { leg:slipLeg(N.bestWay, g.id), why:`${N.pick.text} · grade ${N.grade}${N.bestWay.ev < 0 ? ' · price a bit short' : ''}` }; }
+  const propsOf = () => { try { return slateProps([R]).filter(it => ok(it.c)); } catch(e){ return []; } };
+  if (kind === 'safe'){ const c = (R.ranked || []).filter(c => ok(c) && c.p >= 0.6 && (c.ev == null || c.ev > -0.06)).sort((a, b) => b.p - a.p)[0], pr = propsOf().filter(it => it.p >= 0.6 && (it.c.n ?? 9) >= 4).sort((a, b) => b.p - a.p)[0];
+    if (pr && (!c || pr.p > c.p + 0.04)) return { leg:pr.leg, why:`${pct(pr.p, 0)}${pr.c.hit10?.n ? ` · ${pr.c.hit10.h}/${pr.c.hit10.n} recent` : ''}` };
+    return c ? { leg:slipLeg(c, g.id), why:`${pct(c.p, 0)} · ${c.priced ? decToAm(c.dec) : 'fair ' + fairStr(c.p)}` } : null; }
+  if (kind === 'value'){ const c = (R.cands || []).filter(c => ok(c) && c.priced && c.ev >= 0.03 && c.p >= 0.35 && !c.isAlt).sort((a, b) => b.ev*(0.5 + (b.quality ?? 0.5)) - a.ev*(0.5 + (a.quality ?? 0.5)))[0]; return c ? { leg:slipLeg(c, g.id), why:`+${fmt1(c.ev*100)}% vs ${decToAm(c.dec)}` } : null; }
+  if (kind === 'props'){ let best = null; try { for (const it of slateProps([R])) if (ok(it.c) && it.p >= 0.52 && (!best || it.p*(0.6 + (it.c.quality ?? 0.5)) > best.p*(0.6 + (best.c.quality ?? 0.5)))) best = it; } catch(e){}
+    return best ? { leg:best.leg, why:`${pct(best.p, 0)}${best.c.hit10?.n ? ` · ${best.c.hit10.h}/${best.c.hit10.n} recent` : ''}` } : null; }
+  if (kind === 'swing'){ const c = (R.cands || []).filter(c => ok(c) && c.p >= 0.3 && c.p < 0.5 && (c.ev == null || c.ev > -0.02) && !c.isAlt).sort((a, b) => (b.quality ?? 0) - (a.quality ?? 0) || b.p - a.p)[0];
+    if (c) return { leg:slipLeg(c, g.id), why:`${pct(c.p, 0)} · ${c.priced ? decToAm(c.dec) : 'fair ' + fairStr(c.p)}` };
+    const pr = propsOf().filter(it => it.p >= 0.25 && it.p < 0.5 && /td|goal|home_run|scorer/.test(it.c.stat || '')).sort((a, b) => b.p - a.p)[0];
+    return pr ? { leg:pr.leg, why:`${pct(pr.p, 0)} · fair ${fairStr(pr.p)}` } : null; }
+  return null;
+}
+function windowTickets(w){
+  const avoid = new Set(); const res = w.games.map(g => CACHE[g.id]).filter(R => R?.cands); try { for (const f of fadesFor(res)) avoid.add(f.R.g.id + '|' + f.label); } catch(e){}
+  const out = [];
+  for (const [k, ic, name, rule] of WIN_OPTS){ const legs = res.map(R => { const x = winLegFor(R, k, avoid); return x ? { ...x, R } : null; }).filter(Boolean);
+    if (legs.length < 2) continue; const s = slipCombo(legs.map(x => x.leg)); const key = `win|${w.key}|${k}`; WIN_BUILDS[key] = legs.map(x => x.leg); BUILDS[key] = WIN_BUILDS[key];
+    out.push({ k, ic, name, rule, legs, joint:s.joint, key, of:res.length }); }
+  return { res, out };
+}
+function windowCard(w){
+  const { res, out } = windowTickets(w); if (!out.length) return '';
+  const first = new Date(w.t0), when = `${getLocalGameDate(w.t0) === todayLocal() ? 'Today' : fmtDayLong(w.t0).split(',')[0]} · ${timeOnly(w.t0)}`;
+  const tab = o => `<div class="wt"><p class="note">${esc(o.rule)}${o.legs.length < w.games.length ? ` · ${o.legs.length} of ${w.games.length} games qualify, the rest are left out rather than forced` : ''}</p>
+    <ol class="wt-l">${o.legs.map(x => `<li style="${tcVars(x.R.g)}">${x.R.g.sport === 'soccer' ? leagueBadge(x.R.g.league, x.R.g.leagueName, 'sm') : `<span class="spk sp-${x.R.g.sport}">${esc(SPORT[x.R.g.sport].label)}</span>`}<span class="wt-g"><a href="#g-${x.R.g.id}">${esc(x.R.g.away.abbr || x.R.g.away.short)} @ ${esc(x.R.g.home.abbr || x.R.g.home.short)}</a></span><b>${esc(x.leg.label)}</b><small>${esc(x.why)}</small>${slipBtn(x.leg)}</li>`).join('')}</ol>
+    <div class="wt-f"><span class="wt-o"><b>${decToAm(1/Math.max(o.joint, 1e-4))}</b><small>fair · ${o.joint < 0.05 ? (o.joint*100).toFixed(1) : Math.round(o.joint*100)}% all hit</small></span><button type="button" class="sd-add" data-build="${esc(o.key)}">＋ Add ticket to Builder</button></div></div>`;
+  return `<article class="win"><header class="win-h"><span class="win-t"><b>${esc(when)}</b><small>${plural(w.games.length, 'game')} kick off together · ${res.length} researched</small></span><span class="win-lg">${w.games.slice(0, 8).map(g => `<a href="#g-${g.id}" title="${esc(matchup(g))}">${teamLogo(g.away, 'sm')}${teamLogo(g.home, 'sm')}</a>`).join('<i>·</i>')}</span></header>
+    ${tabsHtml('win' + w.key, out.map(o => [o.k, `${o.ic} ${esc(o.name)}`, tab(o)]))}</article>`;
+}
+function windowsSection(list, opts = {}){
+  const ws = npWindows(list).filter(w => w.games.length >= 2 && w.games.filter(g => CACHE[g.id]?.cands).length >= 2).slice(0, opts.max || 8);
+  const cards = ws.map(windowCard).filter(Boolean);
+  if (!cards.length) return opts.quiet ? '' : `<section class="sec"><div class="sechead"><h2><span class="kick">One pick from each game that starts together</span>Kickoff Windows</h2></div><div class="panel note empty-np">No window has two researched games yet. Windows appear as soon as two games that start together are researched.</div></section>`;
+  return `<section class="sec wins"><div class="sechead"><h2><span class="kick">One pick from each game that starts together</span>Kickoff Windows</h2><span class="note">Different games, one leg each, so the legs don't depend on each other</span></div>${cards.join('')}</section>`;
+}
+/* ---------- the schedule, chronologically: live first, then every start time, any sport ---------- */
+function gamesByTime(list, ctx, opts = {}){
+  const live = list.filter(isLive).sort((a, b) => Date.parse(a.date) - Date.parse(b.date)), fin = list.filter(g => !isLive(g) && isFinal(g)), rest = list.filter(g => !isLive(g) && !isFinal(g)).sort((a, b) => Date.parse(a.date) - Date.parse(b.date) || a.sport.localeCompare(b.sport));
+  const days = new Set(rest.map(g => getLocalGameDate(g.date))), multiDay = days.size > 1, rows = [], o = { ...opts, sport:true };
+  if (live.length) rows.push(`<div class="slot live"><b>● In progress</b><span>${plural(live.length, 'game')}</span></div>`, ...live.map(g => gameRow(g, o)));
+  let lastDay = null;
+  for (const w of npWindows(rest).concat(rest.filter(g => !(g.state === 'pre' && isPlayable(g) && g.status !== 'suspended')).map(g => ({ t0:Date.parse(g.date), day:getLocalGameDate(g.date), games:[g], key:'x' + g.id, odd:true }))).sort((a, b) => a.t0 - b.t0)){
+    if (multiDay && w.day !== lastDay){ rows.push(`<div class="slot day"><b>${esc(fmtDayLong(w.t0))}</b></div>`); lastDay = w.day; }
+    const g0 = w.games[0], lbl = w.odd ? (STATUS_LABEL[g0.status] || timeOnly(g0.date)) : timeOnly(g0.date), sp = [...new Set(w.games.map(g => g.sport))];
+    const canWin = !w.odd && w.games.filter(g => CACHE[g.id]?.cands).length >= 2;
+    let wb = ''; if (canWin){ const T = windowTickets(w).out.find(x => x.k === 'np') || windowTickets(w).out[0]; if (T) wb = `<button type="button" class="slot-b" data-build="${esc(T.key)}" title="${esc(T.legs.map(x => '• ' + x.leg.label).join('\n'))}">🎟️ ${esc(T.name)} · ${T.legs.length} legs · ${decToAm(1/Math.max(T.joint, 1e-4))}</button>`; }
+    rows.push(`<div class="slot"><b>${esc(lbl)}</b><span>${plural(w.games.length, 'game')}${sp.length > 1 ? ' · ' + sp.map(s => SPORT[s].label).join(', ') : ''}</span>${wb}</div>`, ...w.games.map(g => gameRow(g, o)));
+  }
+  if (fin.length) rows.push(`<div class="slot"><b>Final</b><span>${plural(fin.length, 'game')}</span></div>`, ...fin.map(g => gameRow(g, o)));
+  return `<div class="grp chrono"><div class="grows">${rows.join('')}</div></div>`;
+}
+const gviewSeg = () => `<div class="seg gview" role="group" aria-label="Order games"><button type="button" data-gview="time" aria-pressed="${state.gview !== 'sport'}">🕒 By time</button><button type="button" data-gview="sport" aria-pressed="${state.gview === 'sport'}">🏟️ By sport</button></div>`;
+/* ---------- recent results as dots next to a prop (newest on the right) ---------- */
+const HIT_STAT = { goal_scorer_anytime:'goals', goals_2plus:'goals', assists:'assists_ct', card:'cards_ct' };
+function hitDots(R, c){
+  if (!c?.playerId || c.line == null) return ''; const g = R.g, st = (g.sport === 'soccer' && HIT_STAT[c.stat]) || c.stat;
+  if (!SPORT[g.sport]?.log?.[st]) return '';
+  const v = (R.logs?.[c.playerId] || []).slice(0, 8).map(e => logVal(g.sport, e, st)).filter(x => x != null).reverse(); if (v.length < 3) return '';
+  const hit = x => c.side === 'under' ? x < c.line : x > c.line;
+  return `<span class="hdots" title="Last ${v.length}: ${v.join(', ')} (line ${c.line})">${v.map(x => `<i class="${hit(x) ? 'h' : 'm'}"></i>`).join('')}</span>`;
+}
+
 const RESEARCH_NOTES = {
   '401872964': { at:'Oct 1, 2026, 2:45 PM ET', items:[
     'Line movement at several books: Pittsburgh opened -3 and is now -2.5; the total opened 37.5 and has risen to 38.5 (TheSpread, updated 2:09 PM ET).',
@@ -4743,6 +4849,11 @@ function gameRow(g, opts = {}){
 }
 function gamesBySport(list, ctx, opts = {}){
   if (!list.length) return '';
+  if (state.gview == null) state.gview = store.get('np_gview', 'time');
+  if (state.gview !== 'sport') return (opts.noSeg ? '' : gviewSeg()) + gamesByTime(list, ctx, opts);
+  return (opts.noSeg ? '' : gviewSeg()) + gamesBySportOnly(list, ctx, opts);
+}
+function gamesBySportOnly(list, ctx, opts = {}){
   const groups = [];
   for (const k of SPORT_KEYS.filter(k => list.some(g => g.sport === k))){
     if (k !== 'soccer'){ groups.push([k, SPORT[k].label, list.filter(g => g.sport === k), '']); continue; }
@@ -4775,9 +4886,9 @@ function renderToday(){
       ${betsBody}${liveStrip()}
       <a class="slatecta" href="#playbook"><span class="bi">📋</span><span><b>Open today's Playbook</b><small>Every game in one place: the likeliest TD scorers, the top props in every category and one-tap builds for your Builder.</small></span><i>›</i></a>
       <div class="panel small linkcard">Same-game and multi-game parlays live on the <a href="#parlays">Parlays</a> tab.</div>
-    </section></div>
+    </section>${(() => { try { return windowsSection(v.games, { quiet:true, max:3 }); } catch(e){ return ''; } })()}</div>
     <aside class="col-side">
-      <section class="sec" aria-labelledby="h-games"><div class="sechead"><h2 id="h-games"><span class="kick">Schedule · today</span>On the Slate</h2><span class="note">By sport, by start time (ET)</span></div>${gamesBySport(v.games, 'home') || empty}</section>
+      <section class="sec" aria-labelledby="h-games"><div class="sechead"><h2 id="h-games"><span class="kick">Schedule · today</span>On the Slate</h2><span class="note">${state.gview === 'sport' ? 'By sport, then start time (ET)' : 'In start order (ET) · 🎟️ builds one pick from each game in a window'}</span></div>${gamesBySport(v.games, 'home') || empty}</section>
     </aside></div>`);
   headerSync();
 }
@@ -4790,7 +4901,7 @@ function renderUpcoming(){
   const W = state.week, all = scoped(state.allGames()), games = filterUpcomingGames(all), days = [...new Set(games.map(g => getLocalGameDate(g.date)))];
   const nRes = games.filter(g => CACHE[g.id]).length;
   const body = days.map((d, i) => { const gs = games.filter(g => getLocalGameDate(g.date) === d);
-    return `<section class="sec day"><div class="sechead"><h2><span class="kick">${esc(plural(gs.length, 'game'))}</span>${esc(dayLabel(d))}</h2><a class="linkbtn" href="#playbook-${d}">Open this day's Playbook</a></div>${gamesBySport(gs, 'up' + d, { pick:true })}</section>`; }).join('');
+    return `<section class="sec day"><div class="sechead"><h2><span class="kick">${esc(plural(gs.length, 'game'))}</span>${esc(dayLabel(d))}</h2><a class="linkbtn" href="#playbook-${d}">Open this day's Playbook</a></div>${gamesBySport(gs, 'up' + d, { pick:true, noSeg:i > 0 })}</section>`; }).join('');
   paint(`${dayBar('The Prep Room', 'After today · New York time', [[games.length, 'games'], [days.length, days.length === 1 ? 'day' : 'days'], [nRes, 'researched']])}
     ${body || `<div class="panel note">${W.busy || !W.loadedAt ? '<span class="loading"><span class="spin"></span>Loading the next 14 days…</span>' : `No ${state.sport === 'all' ? '' : esc(SPORT[state.sport].label) + ' '}games scheduled after today in the next 14 days.`}</div>`}
     ${W.busy ? `<div class="note"><span class="spin sm"></span> Researching games… ${nRes} done</div>` : ''}`);
@@ -4806,6 +4917,7 @@ function renderParlays(){
   paint(`${dayBar('Ticket Window', 'Model-built only · nothing manufactured', [[nS, 'same-game today'], [nW, 'multi-game this week']])}
     ${(() => { let S = []; try { S = npBuilds(todayRes); } catch(e){} Object.assign(BUILDS, Object.fromEntries(S.map(b => [b.k, b.legs.map(x => x.leg)]))); return S.length ? sdSection(S, 'Speed Dial', "Today's curated builds · one tap to your Builder") : ''; })()}
     <div class="panel small method"><b>How to read these.</b> Each leg shows its model probability. The combined probability comes from a 20,000-game simulation that accounts for how the legs move together. Odds and edge appear only when every leg has a real posted price; otherwise you see our fair odds. Confidence (Strong / Solid / Lean) rates the inputs, not the chance of winning. <a href="#method">Methodology →</a></div>
+    ${(() => { try { return windowsSection(weekGames()); } catch(e){ return `<div class="panel note err-np">NP hit a snag building Kickoff Windows (${esc(e.message)}).</div>`; } })()}
     <section class="sec"><div class="sechead"><h2><span class="kick">Today · same-game parlays</span>Same-Game Stacks</h2><span class="note">${busyT ? '<span class="spin sm"></span> researching today\'s games…' : `From ${plural(todayRes.length, 'game')} that haven't started`}</span></div>
       ${v.open.length || busyT ? tiersGrid(sgp, 'psgp', { showGame:true, busy:busyT }) : `<div class="panel note">No games left to start today. Multi-game parlays for the week are below.</div>`}</section>
     <section class="sec"><div class="sechead"><h2><span class="kick">Next 14 days · climb the ladder</span>The parlay ladder</h2><span class="note">${busyW ? `<span class="spin sm"></span> researching ${wres.length} of ${Math.min(weekGames().length, CONFIG.weekCap)} games…` : `Built from ${plural(wres.length, 'researched game')} · started games are locked out`}</span></div>
@@ -6215,7 +6327,7 @@ function slRow(it, i){
   const { R, c, leg } = it, g = R.g, side = c.team || R.idx[c.playerId]?.side, tc = side && g[side] ? teamColor(g[side]) : '#4C6BFF';
   return `<div class="slr" style="--tc:${tc}"><span class="slr-k">${i + 1}</span>${c.playerId ? `<a class="plink" href="${plHref(g.id, c.playerId)}">${avatar(c.player || { name:leg.name }, '', tc)}</a>` : pickIcon(c, g)}
     <div class="slr-t"><b>${esc(leg.label)}</b>${PB_AVOID.has(g.id + '|' + leg.label) ? '<em class="lc bad" title="On NP\'s Stay Away list: see the Stay Away tab">🚫 Stay Away</em>' : ''}<small><a href="#g-${g.id}">${esc(matchup(g))}</a> · ${esc(whenTxt(g))}${it.synth ? ' · stats line' : ''}${it.ps != null ? ` · ${pct(it.ps, 0)} if "${esc(SCRIPT_TEXT(R.gm, g)[topScriptOf(R)].title)}"` : ''}</small></div>
-    <div class="slr-p"><b>${pct(it.p, 0)}</b><i class="slr-bar"><i style="width:${(it.p*100).toFixed(0)}%"></i></i><small>${leg.priced ? `${decToAm(leg.dec)} ${esc(leg.book || '')}` : `fair ${fairStr(it.p)}`}</small></div>${slipBtn(leg)}</div>`;
+    ${hitDots(R, c)}<div class="slr-p"><b>${pct(it.p, 0)}</b><i class="slr-bar"><i style="width:${(it.p*100).toFixed(0)}%"></i></i><small>${leg.priced ? `${decToAm(leg.dec)} ${esc(leg.book || '')}` : `fair ${fairStr(it.p)}`}</small></div>${slipBtn(leg)}</div>`;
 }
 /* one list, three ways: ranked across the day, or grouped by game (top 3 each, the rest one tap away) */
 function pbList(items, key, n = 10){
@@ -6453,6 +6565,7 @@ document.addEventListener('click', e => {
   const lt = e.target.closest('[data-lgtab]'); if (lt){ state.soccerTab = lt.dataset.lgtab; store.set('np_soctab', state.soccerTab); headerSync(); route(true); reload(false); if (isWeekish() || location.hash === '#players') loadWeek(false); return; }
   const nl = e.target.closest('[data-npload]'); if (nl){ const [sp, lg] = nl.dataset.npload.split('|'); NPM.ensure(sp, lg || null).finally(() => { if (location.hash === '#method') renderMethod(); });
     const tick = setInterval(() => { if (location.hash !== '#method' || !NPM.P[NPM.key(sp, lg || null)]){ clearInterval(tick); return; } const st = state.tabs?.method; renderMethod(); }, 1500); renderMethod(); return; }
+  const gv = e.target.closest('[data-gview]'); if (gv){ state.gview = gv.dataset.gview; store.set('np_gview', state.gview); route(); return; }
   const bd = e.target.closest('[data-build]'); if (bd){ const legs = BUILDS[bd.dataset.build] || []; SD_JUST = bd.dataset.build; setTimeout(() => { SD_JUST = null; }, 1500); slipAddMany(legs); openSlip(); return; }
   const pg2 = e.target.closest('[data-pbgame]'); if (pg2){ state.pb.game = pg2.dataset.pbgame; store.set('np_pb', state.pb); renderPlaybook(); return; }
   const pv = e.target.closest('[data-pbview]'); if (pv){ state.pb.view = pv.dataset.pbview; store.set('np_pb', state.pb); renderPlaybook(); return; }
