@@ -1370,6 +1370,40 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .tr-sum b{font-family:'IBM Plex Mono',monospace;color:var(--ink)}
 table.audit td{font-size:12.5px}
 @media (max-width:560px){ .tr-steps li{grid-template-columns:18px minmax(0,1fr)} .tr-steps li span{grid-column:2} }
+/* ===== soccer intel: goal threats, goal scorers, team dossier, film room ===== */
+.gthreat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.gt-c{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--tc) 22%,transparent),transparent 70%),var(--panel);border:1px solid color-mix(in srgb,var(--tc) 40%,var(--line));transition:transform .16s}
+.gt-c:hover{transform:translateY(-2px)}
+.gt-t{display:flex;flex-direction:column;min-width:0}.gt-t b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gt-t small{font-size:11.5px;color:var(--muted)}
+.gt-p{display:flex;flex-direction:column;align-items:flex-end}.gt-p b{font:800 24px/1 var(--f-display)}.gt-p small{font:600 11px 'IBM Plex Mono',monospace;color:var(--muted)}
+.gs{display:flex;flex-direction:column;gap:6px}
+.gs-r{display:grid;grid-template-columns:26px minmax(0,1.3fr) minmax(0,1.5fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:inset 3px 0 0 var(--tc)}
+.gs-i{font:700 12px 'IBM Plex Mono',monospace;color:var(--muted);text-align:center}
+.gs-r .pl{display:flex;gap:8px;align-items:center;min-width:0;text-decoration:none;color:var(--ink)}.gs-r .pl span{display:flex;flex-direction:column;min-width:0}.gs-r .pl small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-n{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.gs-n span{display:flex;flex-direction:column;align-items:center;padding:4px;border-radius:8px;background:rgba(255,255,255,.04)}
+.gs-n i{font-style:normal;font-size:10px;color:var(--muted)}.gs-n b{font:700 13px 'IBM Plex Mono',monospace}.gs-n span:first-child{background:rgba(255,212,59,.1)}
+.gs-a{display:flex;gap:6px;align-items:center}
+@media (max-width:640px){ .gs-r{grid-template-columns:22px minmax(0,1fr) auto} .gs-n{grid-column:1/-1} }
+.dossier{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.dos{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:16px;background:radial-gradient(380px 140px at 0 0,color-mix(in srgb,var(--tc) 22%,transparent),transparent 70%),var(--panel);border:1px solid color-mix(in srgb,var(--tc) 35%,var(--line))}
+.dos-h{display:flex;gap:10px;align-items:center}.dos-h b{font:800 20px var(--f-display);text-transform:uppercase}.dos-h small{display:block;font-size:12px;color:var(--muted)}
+.dos-form{display:flex;gap:4px;align-items:flex-end}
+.df{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.df i{display:block;width:70%;border-radius:4px 4px 0 0;background:#8FA2FF}.df.r-W i{background:#2BD48A}.df.r-L i{background:#FF5A6E}.df.r-D i{background:#C3C8EA}
+.df b{font:800 12px var(--f-display)}.df small{font-size:9.5px;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dos-k{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.dos-k div{display:flex;flex-direction:column;align-items:center;padding:6px;border-radius:10px;background:rgba(255,255,255,.04)}
+.dos-k b{font:700 17px 'IBM Plex Mono',monospace}.dos-k span{font-size:10.5px;color:var(--muted)}
+.dos-l{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:12.5px}
+.dos-l li{display:grid;grid-template-columns:auto auto 1fr;gap:6px;align-items:baseline}.dos-l span{color:var(--muted)}.dos-l b{font-family:'IBM Plex Mono',monospace}.dos-l small{color:var(--muted);font-size:11px}
+.h2h-r{display:grid;grid-template-columns:70px minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;padding:6px 10px;border-radius:10px;background:var(--panel);font-size:13px}
+.h2h-r b:nth-of-type(1){text-align:right}.h2h-r .mono{font-weight:700}
+.soc-scout .sp-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.sp-k{display:flex;flex-direction:column;align-items:center;padding:8px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}.sp-k b{font:800 22px var(--f-display)}.sp-k span{font-size:11px;color:var(--muted)}
+.sp-bars{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+.sp-b{display:grid;grid-template-columns:110px minmax(0,1fr) 48px 110px;gap:8px;align-items:center;font-size:12.5px}
+.sp-b i{height:8px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden}.sp-b em{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--tc) 50%,#8FA2FF),var(--tc))}
+.sp-b b{font-family:'IBM Plex Mono',monospace;text-align:right}.sp-b small{color:var(--muted);font-size:11px}
+@media (max-width:560px){ .sp-b{grid-template-columns:90px minmax(0,1fr) 40px} .sp-b small{display:none} .dos-l{grid-template-columns:1fr} .h2h-r{grid-template-columns:52px minmax(0,1fr) auto minmax(0,1fr)} .h2h-r .note:last-child{display:none} }
 </style>
 </head>
 <body>
@@ -1402,9 +1436,10 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } },
-  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ try { for (const key of Object.keys(localStorage)) if (key.startsWith('np_log_')) localStorage.removeItem(key); localStorage.setItem(k, JSON.stringify(v)); } catch(e2){} } }
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ try { for (const key of Object.keys(localStorage)) if (/^(np_log_|np_sm_|np_sm3_)/.test(key)) localStorage.removeItem(key); localStorage.setItem(k, JSON.stringify(v)); } catch(e2){} } }
 };
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+try { for (const key of Object.keys(localStorage)) if (key.startsWith('np_sm_')) localStorage.removeItem(key); } catch(e){}   // old per-match soccer cache (replaced by np_sm3_)
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const fmt1 = x => (Math.round(x*10)/10).toFixed(1).replace(/\.0$/, '');
 const plural = (n, w) => `${n} ${w}${n===1?'':'s'}`;
@@ -1989,6 +2024,12 @@ registerProvider('sportsData', { name:'ESPN',
     for (const r of j.rosters || []){ const s = r.homeAway || sideOf(r.team?.id); if (!s) continue;
       D.rosters[s] = { formation:r.formation || null, players:(r.roster||[]).map(p => ({ id:p.athlete?.id, name:p.athlete?.displayName || p.athlete?.fullName, pos:p.position?.abbreviation || p.position?.name || '', starter:!!p.starter, sub:p.subbedIn, jersey:p.jersey })) }; }
     for (const t of j.boxscore?.teams || []){ const s = sideOf(t.team?.id); if (!s) continue; D.boxStats[s] = parseTeamStats(t.statistics); }
+    if (g.sport === 'soccer'){ const seen = new Set(); D.h2h = [];
+      for (const t of j.headToHeadGames || []) for (const e of t.events || []){ if (!e.id || seen.has(e.id)) continue; seen.add(e.id);
+        const nm = id => String(id) === String(g.home.id) ? g.home.short : String(id) === String(g.away.id) ? g.away.short : (e.opponent?.abbreviation || '');
+        let hs = num(e.homeTeamScore), as = num(e.awayTeamScore); if ((hs == null || as == null) && e.score){ const m = String(e.score).match(/(\d+)\D+(\d+)/); if (m){ hs = +m[1]; as = +m[2]; } }
+        if (hs == null || as == null) continue; D.h2h.push({ id:e.id, date:e.gameDate, home:nm(e.homeTeamId), away:nm(e.awayTeamId), hs, as, comp:e.competitionName || e.leagueName || '' }); }
+      D.h2h.sort((a, b) => Date.parse(b.date) - Date.parse(a.date)); }
     D.keyEvents = (j.keyEvents || []).map(k => ({ type:k.type?.text || k.type?.type, clock:k.clock?.displayValue, team:sideOf(k.team?.id), text:k.text || k.shortText || '' }));
     // live: the same summary call feeds the scoreboard, box score, plays, drives and win probability
     const hc = j.header?.competitions?.[0];
@@ -2239,14 +2280,24 @@ registerProvider('soccerData', { name:'ESPN',
     } catch(e){ return []; }
   },
   async recentStats(g, side, D){
-    const games = (D.lastFive[side] || []).slice(0,5), team = g[side];
-    const out = await pool(games, 3, async e => {
-      const key = `np_sm_${e.id}`, c = store.get(key, null); if (c) return c;
+    const team = g[side];
+    let list = (D.lastFive[side] || []).map(e => ({ id:String(e.id), date:e.date }));
+    try { const sch = await soccerSchedule(g.league, team.id); for (const e of sch) if (!list.some(x => x.id === e.id)) list.push(e); } catch(e){}
+    list = list.filter(e => e.date && Date.parse(e.date) < Date.now() - 2.5*3600e3 && e.id !== String(g.id)).sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 8);
+    const lf = D.lastFive[side] || [];
+    const out = await pool(list, 4, async e => {
+      const key = `np_sm3_${e.id}_${team.id}`, c = store.get(key, null); if (c) return c;
       let j = null; for (const lg of [g.league, 'all']){ try { j = await fetchJSON(`${ESPN_SITE}soccer/${lg}/summary?event=${e.id}`, { ttl:12*3600e3 }); if (j?.boxscore) break; } catch(err){} }
       if (!j?.boxscore?.teams) return null;
-      const mine = j.boxscore.teams.find(t => t.team?.id === team.id), opp = j.boxscore.teams.find(t => t.team?.id !== team.id);
-      const r = { id:e.id, date:e.date, opp:e.opp, result:e.result, gf:e.pf, ga:e.pa, me:parseTeamStats(mine?.statistics), them:parseTeamStats(opp?.statistics) };
-      delete r.me.raw; delete r.them.raw; store.set(key, r); return r;
+      const hc = j.header?.competitions?.[0], cs = hc?.competitors || [], me = cs.find(c => String(c.team?.id || c.id) === String(team.id)), op = cs.find(c => c !== me);
+      const st = hc?.status?.type || {}; if (st.state && st.state !== 'post') return null;
+      const l5 = lf.find(x => String(x.id) === e.id);
+      let gf = num(me?.score), ga = num(op?.score); if (gf == null && l5){ gf = l5.pf; ga = l5.pa; }
+      const mine = j.boxscore.teams.find(t => String(t.team?.id) === String(team.id)), opp = j.boxscore.teams.find(t => String(t.team?.id) !== String(team.id));
+      const r = { id:e.id, date:e.date || hc?.date, opp:op?.team?.abbreviation || l5?.opp || '', oppId:op?.team?.id || null, atVs:me?.homeAway === 'home' ? 'vs' : me?.homeAway === 'away' ? '@' : (l5?.atVs || ''),
+        result:gf == null || ga == null ? (l5?.result || '') : gf > ga ? 'W' : gf < ga ? 'L' : 'D', gf, ga, comp:j.header?.league?.abbreviation || j.header?.league?.name || l5?.comp || '',
+        me:parseTeamStats(mine?.statistics), them:parseTeamStats(opp?.statistics), pl:soccerPlayerRows(j, team.id) };
+      delete r.me.raw; delete r.them.raw; if (r.gf == null) return null; store.set(key, r); return r;
     });
     return out.filter(Boolean);
   },
@@ -3827,6 +3878,233 @@ function npPctl(d){ const q = [0.1, 0.25, 0.5, 0.75, 0.9], out = {}; let c = 0, 
   for (let i = 0; i < d.pmf.length && j < q.length; i++){ c += d.pmf[i]; while (j < q.length && c >= q[j]){ out['p' + Math.round(q[j]*100)] = d.lo + i; j++; } }
   return out; }
 
+/* ============================ SOCCER INTEL · player props, player scouting and team dossiers ============================
+   Free data only: ESPN match reports (the same summaries NP already reads for team form) carry every player's
+   minutes (from substitutions), goals, assists, shots, shots on target, cards, fouls and saves. NP rebuilds each
+   player's recent matches from them, then prices props for THIS match:
+     expected minutes  = confirmed lineup when announced, otherwise his recent start / sub pattern
+     per-90 rates      = his own recent rates, recent matches weighted more, shrunk toward his position's norm
+                         (goals are noisy, so goals lean on shots on target as well)
+     this match        = team's expected goals here (match model) vs their usual output, and expected team shots
+                         (their shots for + opponent's shots allowed) vs their usual
+   Nothing is guessed: when a match report lacks player shot data it is left out of the shot rates, and a player
+   with too little evidence gets no prop. */
+SPORT.soccer.hs = 'soccer';
+SPORT.soccer.log = { goals:['totalGoals'], assists_ct:['goalAssists'], shots:['totalShots'], shots_on_target:['shotsOnTarget'], fouls:['foulsCommitted'], cards_ct:['cards'], saves:['saves'], minutes:['minutes'] };
+Object.assign(SPORTS.soccer.stats, { goals_2plus:{ label:'2+ goals', fam:'binary' }, goals:{ label:'Goals', fam:'poisson' }, assists_ct:{ label:'Assists', fam:'poisson' }, fouls:{ label:'Fouls', fam:'nb', vr:1.2 }, saves:{ label:'Saves', fam:'nb', vr:1.15 }, cards_ct:{ label:'Cards', fam:'poisson' }, minutes:{ label:'Minutes', fam:'normal', sd:() => 20 } });
+SPORTS.soccer.stats.goal_scorer_anytime.label = 'Anytime goal';
+SPORTS.soccer.stats.card.label = 'To be carded';
+const fmtDay = t => t ? new Date(t).toLocaleDateString('en-US', { month:'short', day:'numeric', timeZone:NP_TZ }) : '';
+const SOC_ROW = { id:0, name:1, pos:2, start:3, min:4, est:5, g:6, a:7, sh:8, sot:9, yc:10, rc:11, fc:12, sv:13, gc:14, off:15 };
+function soccerPlayerRows(j, teamId){
+  const r = (j?.rosters || []).find(x => String(x.team?.id) === String(teamId)); if (!r) return [];
+  const minOf = pl => { const v = pl?.clock?.value; if (v != null && isFinite(+v) && +v > 0) return Math.round(+v/60); const m = String(pl?.clock?.displayValue || '').match(/(\d+)(?:'?\s*\+\s*(\d+))?/); return m ? +m[1] + (+m[2] || 0) : null; };
+  const out = [];
+  for (const p of r.roster || []){ const a = p.athlete || {}; if (!a.id) continue;
+    const st = {}; for (const s of p.stats || []){ const k = s.name || s.abbreviation; if (k) st[k] = num(s.value ?? s.displayValue); }
+    const sIn = p.subbedIn === true || !!(p.subbedIn && p.subbedIn.didSub), sOut = p.subbedOut === true || !!(p.subbedOut && p.subbedOut.didSub), starter = !!p.starter;
+    if (!starter && !sIn) continue;
+    const subs = (p.plays || []).filter(x => x.substitution).map(minOf).filter(x => x != null).sort((x, y) => x - y);
+    let inM = starter ? 0 : (subs[0] ?? null), outM = sOut ? ((starter ? subs[0] : subs[1]) ?? null) : 90, est = 0;
+    if (inM == null){ inM = 70; est = 1; } if (outM == null){ outM = starter ? 68 : 90; est = 1; }
+    const v = (...ks) => { for (const k of ks) if (st[k] != null) return st[k]; return 0; };
+    out.push([String(a.id), a.displayName || a.fullName || '', p.position?.abbreviation || '', starter ? 1 : 0, Math.max(1, Math.min(95, outM - inM)), est,
+      v('totalGoals', 'goals'), v('goalAssists', 'assists'), v('totalShots', 'shots'), v('shotsOnTarget'), v('yellowCards'), v('redCards'), v('foulsCommitted'), v('saves'), v('goalsConceded'), v('offsides')]);
+  }
+  return out;
+}
+async function soccerSchedule(league, teamId){
+  if (!league || !teamId) return [];
+  const j = await fetchJSON(`${ESPN_SITE}soccer/${league}/teams/${teamId}/schedule`, { ttl:6*3600e3, retries:0 });
+  return (j?.events || []).map(e => { const c = e.competitions?.[0], st = (c?.status || e.status)?.type || {}; return { id:String(e.id), date:e.date || c?.date, done:!!(st.completed || st.state === 'post') }; }).filter(e => e.done && e.id && e.date);
+}
+const socRole = pos => { const p = String(pos || '').toUpperCase(); return /^G/.test(p) ? 'G' : /^(CD|CB|LB|RB|D|SW|LWB|RWB|WB)/.test(p) ? 'D' : /^(CF|LF|RF|F|ST|SS|LW|RW|W)/.test(p) ? 'F' : 'M'; };
+const SOC_ROLE_NAME = { G:'Goalkeeper', D:'Defender', M:'Midfielder', F:'Forward' };
+const SOC_PRIOR = { F:{ g:0.34, a:0.13, sh:2.4, sot:0.95, c:0.13, fc:1.2 }, M:{ g:0.1, a:0.12, sh:1.15, sot:0.38, c:0.2, fc:1.2 }, D:{ g:0.04, a:0.06, sh:0.55, sot:0.15, c:0.2, fc:1.0 }, G:{ g:0, a:0.005, sh:0.02, sot:0, c:0.05, fc:0.1, sv:2.6 } };
+const SOC_K = { g:540, a:540, sh:270, sot:360, c:450, fc:300, sv:270 };
+/* build every player's recent matches, his model for this match, and his props */
+function soccerAttach(R){
+  const g = R.g, S = R.soccer, gm = R.gm; R.spl = []; R.sprops = [];
+  if (!S?.recent) return;
+  const lineupKnown = Object.keys(R.lineup || {}).length > 0;
+  for (const side of ['home', 'away']){
+    const ms = (S.recent[side] || []).filter(m => m && Array.isArray(m.pl) && m.pl.length), N = ms.length; if (!N) continue;
+    const tF = S.form?.[side], oF = S.form?.[sideOpp(side)];
+    const shotsOk = m => !(m.pl.reduce((t, r) => t + r[SOC_ROW.sh], 0) === 0 && (m.me?.shots || 0) >= 4);
+    const P = new Map();
+    ms.forEach((m, k) => { for (const r of m.pl){ const id = r[0]; let x = P.get(id); if (!x){ x = { id, name:r[1], pos:{}, rows:[] }; P.set(id, x); } if (r[2] && r[2] !== 'SUB') x.pos[r[2]] = (x.pos[r[2]] || 0) + 1; x.rows.push({ k, m, r }); } });
+    // the match model's expectations for this team in this match, against its usual output
+    const teamXG = gm.ttMean?.[side], recentGF = tF?.gf;
+    const envG = teamXG != null && recentGF != null ? clamp(teamXG/Math.max(0.5, 0.85*recentGF + 0.15*1.35), 0.55, 1.75) : 1;
+    const expShots = tF?.shots != null && oF?.shotsAg != null ? (tF.shots + oF.shotsAg)/2 : null;
+    const envS = expShots && tF?.shots ? clamp(expShots/tF.shots, 0.7, 1.35) : 1;
+    const envC = gm.cards && tF?.cards ? clamp(gm.cards[side]/Math.max(0.4, tF.cards), 0.7, 1.45) : 1;
+    const envSv = oF?.sot != null && tF?.sotAg != null && tF.sotAg > 0 ? clamp(((oF.sot + tF.sotAg)/2)/tF.sotAg, 0.7, 1.4) : 1;
+    const sideL = [];
+    for (const x of P.values()){
+      const info = R.idx[x.id], lu = R.lineup?.[x.id];
+      const pos = info?.player?.pos && info.player.pos !== 'SUB' ? info.player.pos : (Object.entries(x.pos).sort((a, b) => b[1] - a[1])[0]?.[0] || '');
+      const role = socRole(pos), pr = SOC_PRIOR[role];
+      let wmin = 0, wminSh = 0, G = 0, A = 0, SH = 0, SOT = 0, C = 0, FC = 0, SV = 0, starts = 0, est = 0, minStart = [], minSub = [];
+      for (const { k, m, r } of x.rows){ const w = Math.pow(0.9, k), mn = r[SOC_ROW.min];
+        wmin += w*mn; G += w*r[SOC_ROW.g]; A += w*r[SOC_ROW.a]; C += w*(r[SOC_ROW.yc] + r[SOC_ROW.rc]); FC += w*r[SOC_ROW.fc]; SV += w*r[SOC_ROW.sv]; est += r[SOC_ROW.est];
+        if (shotsOk(m)){ wminSh += w*mn; SH += w*r[SOC_ROW.sh]; SOT += w*r[SOC_ROW.sot]; }
+        if (r[SOC_ROW.start]){ starts++; minStart.push(mn); } else minSub.push(mn); }
+      const apps = x.rows.length, mins = x.rows.reduce((t, y) => t + y.r[SOC_ROW.min], 0);
+      const rate = (X, wm, prior, K) => (X + prior*K/90)/(wm + K)*90;   // per 90, shrunk toward the position norm
+      const rG0 = rate(G, wmin, pr.g, SOC_K.g), rA = rate(A, wmin, pr.a, SOC_K.a), rC = rate(C, wmin, pr.c, SOC_K.c), rFC = rate(FC, wmin, pr.fc, SOC_K.fc);
+      const shotData = wminSh > 0, rSh = shotData ? rate(SH, wminSh, pr.sh, SOC_K.sh) : null, rSot = shotData ? rate(SOT, wminSh, pr.sot, SOC_K.sot) : null;
+      const rG = role === 'G' ? 0 : rSot != null ? 0.55*rG0 + 0.45*rSot*0.31 : rG0;            // ~31% of shots on target become goals
+      const rSv = role === 'G' ? rate(SV, wmin, pr.sv, SOC_K.sv) : null;
+      // expected minutes in this match
+      const lastIn = x.rows.some(y => y.k === 0), subApps = apps - starts;
+      let pStart, startWhy;
+      if (lu === 'starter'){ pStart = 1; startWhy = 'Confirmed in the starting lineup'; }
+      else if (lu === 'bench'){ pStart = 0; startWhy = 'Named on the bench'; }
+      else if (lineupKnown){ pStart = 0; startWhy = 'Not in the announced squad'; }
+      else { pStart = clamp(((starts + 0.5)/(N + 1))*(lastIn ? 1 : 0.75), 0.02, 0.96); startWhy = `Started ${starts} of the team's last ${N}${lastIn ? '' : ', missed the latest match'}`; }
+      const pSub = lineupKnown && lu !== 'bench' && lu !== 'starter' ? 0 : clamp((subApps + 0.5)/(Math.max(0, N - starts) + 1), 0.05, 0.85);
+      const mStart = minStart.length ? avgArr(minStart) : 80, mSub = minSub.length ? avgArr(minSub) : 20;
+      const expMin = pStart*mStart + (1 - pStart)*pSub*mSub, f90 = expMin/90;
+      const player = info?.player || { id:x.id, name:x.name, pos, img:headshotFor('soccer', x.id) };
+      if (!R.idx[x.id]){ R.idx[x.id] = { player, side }; }
+      if (!player.img) player.img = headshotFor('soccer', x.id);
+      if (!player.pos || player.pos === 'SUB') player.pos = pos;
+      R.logs[x.id] = x.rows.map(({ m, r }) => ({ id:m.id, date:m.date, opp:m.opp || '', atVs:m.atVs || '', result:m.result || '', score:m.gf != null ? `${m.gf}-${m.ga}` : '', season:'this season', comp:m.comp || '',
+        stats:{ totalGoals:r[SOC_ROW.g], goalAssists:r[SOC_ROW.a], totalShots:shotsOk(m) ? r[SOC_ROW.sh] : null, shotsOnTarget:shotsOk(m) ? r[SOC_ROW.sot] : null, foulsCommitted:r[SOC_ROW.fc], cards:r[SOC_ROW.yc] + r[SOC_ROW.rc], yellowCards:r[SOC_ROW.yc], redCards:r[SOC_ROW.rc], saves:r[SOC_ROW.sv], minutes:r[SOC_ROW.min], started:r[SOC_ROW.start] } }));
+      const P1 = { id:x.id, side, player, role, pos, N, apps, starts, mins, est, lu, pStart, startWhy, pSub, mStart, mSub, expMin,
+        per90:{ g:wmin ? G/wmin*90 : 0, a:wmin ? A/wmin*90 : 0, sh:shotData ? SH/wminSh*90 : null, sot:shotData ? SOT/wminSh*90 : null, c:wmin ? C/wmin*90 : 0, fc:wmin ? FC/wmin*90 : 0 },
+        rates:{ g:rG, g0:rG0, a:rA, sh:rSh, sot:rSot, c:rC, fc:rFC, sv:rSv },
+        env:{ envG, teamXG, recentGF, envS, expShots, teamShots:tF?.shots ?? null, oppShotsAg:oF?.shotsAg ?? null, envC, envSv },
+        f90 };
+      sideL.push(P1);
+    }
+    // shares of the team's output in THIS match: each player's rate × expected minutes, scaled so the squad adds up to
+    // what the match model expects from the team (goals, assists) and to the expected team shots
+    const cover = clamp(sideL.reduce((t, y) => t + y.expMin, 0)/990, 0.5, 1), sum = k => sideL.reduce((t, y) => t + (y.rates[k] ?? 0)*y.f90, 0);
+    const tgtG = teamXG != null ? teamXG*0.97*cover : null, tgtA = teamXG != null ? teamXG*0.72*cover : null;
+    const kG = tgtG != null && sum('g') > 0 ? tgtG/sum('g') : envG, kA = tgtA != null && sum('a') > 0 ? tgtA/sum('a') : envG;
+    const kSh = expShots != null && sum('sh') > 0 ? expShots*cover/sum('sh') : envS, kSot = expShots != null && sum('sot') > 0 && tF?.sot != null && tF?.shots ? (expShots*tF.sot/tF.shots)*cover/sum('sot') : envS;
+    for (const P1 of sideL){ const r = P1.rates, f = P1.f90;
+      const lamG = r.g*f*kG, lamA = r.a*f*kA, muSh = r.sh != null ? r.sh*f*kSh : null, muSot = r.sot != null ? r.sot*f*kSot : null, lamC = r.c*f*envC, muSv = r.sv != null ? r.sv*f*envSv : null;
+      P1.env.kG = kG; P1.env.kA = kA; P1.env.kSh = kSh; P1.env.kSot = kSot; P1.env.cover = cover; P1.env.tgtG = tgtG;
+      P1.share = { g:sum('g') ? r.g*f/sum('g') : null, sh:r.sh != null && sum('sh') ? r.sh*f/sum('sh') : null };
+      P1.lam = { g:lamG, a:lamA, sh:muSh, sot:muSot, c:lamC, sv:muSv };
+      P1.p = { goal:1 - Math.exp(-lamG), two:1 - Math.exp(-lamG)*(1 + lamG), ast:1 - Math.exp(-lamA), card:1 - Math.exp(-lamC) };
+      R.spl.push(P1); }
+  }
+  R.spl.sort((a, b) => b.p.goal - a.p.goal);
+  if (g.state !== 'pre' || !isPlayable(g)) return;
+  // props for this match
+  const lbl = (P, t) => `${P.player.name} ${t}`, hits = (P, f) => { const l = R.logs[P.id] || []; const v = l.map(f).filter(z => z != null); return { h:v.filter(Boolean).length, n:v.length }; };
+  const mk = (P, stat, line, p, label, proj, hit, extra = {}) => { if (!(p > 0.005 && p < 0.995)) return;
+    const v = (R.logs[P.id] || []).map(e => logVal('soccer', e, ({ goal_scorer_anytime:'goals', goals_2plus:'goals', assists:'assists_ct', card:'cards_ct' })[stat] || stat)).filter(z => z != null);
+    const mean = v.length ? avgArr(v) : 0, sorted = [...v].sort((a, b) => a - b);
+    R.sprops.push({ synth:true, soccer:true, playerId:P.id, player:P.player, team:P.side, stat, line, side:'over', p, pModel:p, proj, n:P.apps, sp:P,
+      d:{ v, mean, sd:Math.sqrt(avgArr(v.map(z => (z - mean)**2)) || 0) || 0.5, med:sorted[Math.floor(sorted.length/2)] ?? 0, n:v.length },
+      hit10:hit, conf:clamp(0.4 + Math.min(P.apps, 8)*0.05, 0, 0.8)*(P.lu === 'starter' ? 1 : 0.9), quality:clamp(0.35 + Math.min(P.apps, 8)*0.035 + (P.lu === 'starter' ? 0.12 : 0) + (P.est/Math.max(1, P.apps) < 0.5 ? 0.05 : 0), 0, 0.8), label, ...extra }); };
+  for (const P of R.spl){
+    if (P.expMin < 20 || P.apps < 2) continue;
+    if (P.role !== 'G'){
+      mk(P, 'goal_scorer_anytime', 0.5, P.p.goal, lbl(P, 'to score'), P.lam.g, hits(P, e => e.stats.totalGoals > 0));
+      if (P.p.two >= 0.02) mk(P, 'goals_2plus', 1.5, P.p.two, lbl(P, '2+ goals'), P.lam.g, hits(P, e => e.stats.totalGoals > 1));
+      mk(P, 'assists', 0.5, P.p.ast, lbl(P, 'to assist'), P.lam.a, hits(P, e => e.stats.goalAssists > 0));
+      for (const [st, mu, vr, name, lines] of [['shots', P.lam.sh, 1.3, 'Shots', [0.5, 1.5, 2.5, 3.5]], ['shots_on_target', P.lam.sot, 1.15, 'Shots on target', [0.5, 1.5, 2.5]]]){
+        if (mu == null || mu < 0.25) continue; const d = buildDist({ fam:'nb', vr }, mu);
+        const opts = lines.map(L => ({ L, p:probs(d, L).over })).filter(o => o.p >= 0.3 && o.p <= 0.85);
+        const pick = opts.sort((a, b) => Math.abs(a.p - 0.6) - Math.abs(b.p - 0.6))[0]; if (!pick) continue;
+        const key = st === 'shots' ? 'totalShots' : 'shotsOnTarget';
+        mk(P, st, pick.L, pick.p, `${P.player.name} Over ${pick.L} ${name}`, mu, hits(P, e => e.stats[key] == null ? null : e.stats[key] > pick.L));
+      }
+    } else if (P.lam.sv != null && P.lam.sv >= 1){ const d = buildDist({ fam:'nb', vr:1.15 }, P.lam.sv), L = Math.max(0.5, Math.floor(P.lam.sv) - 0.5); mk(P, 'saves', L, probs(d, L).over, `${P.player.name} Over ${L} Saves`, P.lam.sv, hits(P, e => e.stats.saves > L)); }
+    if (P.p.card >= 0.08) mk(P, 'card', 0.5, P.p.card, lbl(P, 'to be carded'), P.lam.c, hits(P, e => e.stats.cards > 0));
+  }
+}
+const spLeg = (x, gid) => slipLeg({ ...x, id:'syn|' + x.playerId + '|' + x.stat + '|' + x.line + '|' + x.side, kind:'player', market:x.stat, priced:false }, gid);
+const socPct = p => p == null ? '–' : p < 0.1 ? (p*100).toFixed(1) + '%' : Math.round(p*100) + '%';
+
+/* ---------- "Why this number?" for a soccer prop ---------- */
+function soccerTraceHtml(P, R, stat){
+  const g = R.g, e = P.env, r = P.rates, k = { goal_scorer_anytime:'g', goals_2plus:'g', assists:'a', shots:'sh', shots_on_target:'sot', card:'c', saves:'sv' }[stat] || 'g';
+  const nm = { g:'goals', a:'assists', sh:'shots', sot:'shots on target', c:'cards', sv:'saves' }[k], raw = { g:P.per90.g, a:P.per90.a, sh:P.per90.sh, sot:P.per90.sot, c:P.per90.c, sv:null }[k];
+  const env = k === 'g' || k === 'a' ? [P.share?.g != null && e.teamXG != null ? `${(P.share.g*100).toFixed(1)}% of the team's ${k === 'g' ? 'goals' : 'chances'}` : `×${e.envG.toFixed(2)}`, e.teamXG != null ? `The match model expects ${fmt1(e.teamXG)} ${g[P.side].short} goals here (${fmt1(e.recentGF)} a match lately); his share comes from his rate × expected minutes against the rest of the squad${k === 'a' ? ', with about 72% of goals assisted' : ''}` : 'no match projection, so his rate is scaled by recent team form'] :
+    k === 'sh' || k === 'sot' ? [P.share?.sh != null && e.expShots != null ? `${(P.share.sh*100).toFixed(1)}% of team shots` : `×${e.envS.toFixed(2)}`, e.expShots != null ? `${g[P.side].short} take ${fmt1(e.teamShots)} shots a match and ${g[sideOpp(P.side)].short} allow ${fmt1(e.oppShotsAg)}, so about ${fmt1(e.expShots)} team shots expected` : 'team shot data missing'] :
+    k === 'c' ? [`×${e.envC.toFixed(2)}`, 'match card projection vs the team\'s usual'] : [`×${e.envSv.toFixed(2)}`, 'opponent shots on target vs what this team usually faces'];
+  const steps = [
+    ['Role', `${SOC_ROLE_NAME[P.role]} (${P.pos || 'n/a'})`, `${P.apps} apps, ${P.starts} starts in the team's last ${P.N}, ${P.mins} minutes${P.est ? ` (${P.est} minute count${P.est > 1 ? 's' : ''} estimated: no substitution time in the report)` : ''}`],
+    ['Expected minutes', `${Math.round(P.expMin)}'`, `${P.startWhy}${P.lu ? '' : `; ${Math.round(P.pStart*100)}% to start, ${Math.round(P.pSub*100)}% to come on otherwise`}`],
+    ['His rate', raw != null ? `${raw.toFixed(2)} ${nm} per 90` : 'not in the reports', 'recent matches weighted more'],
+    ['Shrunk rate', `${(r[k] ?? 0).toFixed(2)} per 90`, `pulled toward a typical ${SOC_ROLE_NAME[P.role].toLowerCase()} because ${P.mins} minutes is ${P.mins < 450 ? 'a small' : 'a fair'} sample${k === 'g' && r.sot != null ? '; goals blend his scoring with his shots on target' : ''}`],
+    ['This match', env[0], env[1]],
+    ['Expected', `${(P.lam[k] ?? 0).toFixed(2)} ${nm}`, k === 'sh' || k === 'sot' || k === 'sv' ? 'counts spread with a negative-binomial shape' : 'chance from a Poisson count: 1 − e^(−expected)'],
+  ];
+  return `<details class="trace" open><summary>Why this number?</summary><ol class="tr-steps">${steps.map(([a, b, d]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span>${d ? `<small>${esc(d)}</small>` : ''}</li>`).join('')}</ol>
+    ${k === 'g' ? `<div class="tr-dist"><div class="trd-bar">${[['Score', P.p.goal, stat === 'goal_scorer_anytime'], ['2+', P.p.two, stat === 'goals_2plus'], ['Assist', P.p.ast, false], ['Carded', P.p.card, false]].map(([a, v, on]) => `<span class="${on ? 'on' : ''}"><i>${a}</i><b>${socPct(v)}</b></span>`).join('')}</div></div>` : ''}
+    <div class="note">No sportsbook price is in the free data, so this is NP's own number. Fair price ${fairStr(stat === 'goal_scorer_anytime' ? P.p.goal : stat === 'goals_2plus' ? P.p.two : stat === 'assists' ? P.p.ast : stat === 'card' ? P.p.card : 0.5)}${stat === 'shots' || stat === 'shots_on_target' || stat === 'saves' ? ' (see the line above)' : ''}: only worth it at that or longer.</div></details>`;
+}
+
+/* ---------- player scouting card (player page) ---------- */
+function soccerPlayerCard(R, pid){
+  const P = (R.spl || []).find(x => x.id === pid), g = R.g; if (!P) return R.g.sport === 'soccer' ? '<div class="panel note empty-np">NP hasn\'t seen him in the team\'s recent match reports, so it won\'t make a number for him.</div>' : '';
+  const logs = R.logs[pid] || [], tc = teamColor(g[P.side]), props = (R.sprops || []).filter(x => x.playerId === pid);
+  const bar = (l, v, max, sub) => `<div class="sp-b"><span>${esc(l)}</span><i><em style="width:${v == null ? 0 : Math.min(100, v/max*100).toFixed(0)}%"></em></i><b>${v == null ? '–' : v.toFixed(2)}</b><small>${esc(sub || '')}</small></div>`;
+  return `<section class="sec soc-scout" style="--tc:${tc}"><div class="sechead"><h2><span class="kick">Scouting report · last ${P.N} team matches</span>The Film Room</h2></div>
+    <div class="sp-top"><div class="sp-k"><b>${P.starts}/${P.N}</b><span>starts</span></div><div class="sp-k"><b>${P.apps}</b><span>apps</span></div><div class="sp-k"><b>${P.mins}'</b><span>minutes</span></div><div class="sp-k"><b>${Math.round(P.expMin)}'</b><span>expected today</span></div><div class="sp-k"><b>${socPct(P.p.goal)}</b><span>to score</span></div></div>
+    <div class="sp-bars">${bar('Goals / 90', P.per90.g, 1, `shrunk ${P.rates.g.toFixed(2)}`)}${bar('Assists / 90', P.per90.a, 0.6, `shrunk ${P.rates.a.toFixed(2)}`)}${bar('Shots / 90', P.per90.sh, 5, P.rates.sh != null ? `shrunk ${P.rates.sh.toFixed(2)}` : 'not reported')}${bar('On target / 90', P.per90.sot, 2.5, P.rates.sot != null ? `shrunk ${P.rates.sot.toFixed(2)}` : 'not reported')}${bar('Cards / 90', P.per90.c, 0.6, `shrunk ${P.rates.c.toFixed(2)}`)}</div>
+    ${props.length ? `<h3>NP's numbers for this match</h3><div class="rows">${props.map((x, i) => { const id = 'spw' + hsh(pid + x.stat + i); return `<div class="mr-wrap"><div class="mr"><div class="mr-m"><b>${esc(x.label.replace(P.player.name + ' ', ''))}</b></div><div class="mr-l mono">${socPct(x.p)}</div><div class="mr-o"><span class="note">Fair</span><b>${fairStr(x.p)}</b></div><div class="mr-o"><span class="note">Hit</span><b>${x.hit10.n ? `${x.hit10.h}/${x.hit10.n}` : '–'}</b></div><div class="mr-b note">NP model</div><div class="mr-w">${togBtn(id, 'Why?')}${slipBtn(spLeg(x, g.id))}</div></div><div class="whybox" id="${id}" hidden>${soccerTraceHtml(P, R, x.stat)}</div></div>`; }).join('')}</div>` : g.state === 'pre' ? '<div class="panel note">Not enough minutes or matches for NP to price him in this one.</div>' : ''}
+    <h3>Match by match</h3><div class="tablewrap"><table class="sortable"><thead><tr><th>Date</th><th>Opp</th><th>Result</th><th class="num">Min</th><th class="num">G</th><th class="num">A</th><th class="num">Sh</th><th class="num">SoT</th><th class="num">Cards</th>${P.role === 'G' ? '<th class="num">Saves</th>' : ''}</tr></thead><tbody>
+    ${logs.map(e => `<tr><td>${esc(fmtDay(e.date))}</td><td>${esc(e.atVs)} ${esc(e.opp)}</td><td><span class="pill ${e.result === 'W' ? 'strong' : e.result === 'D' ? 'solid' : 'bad'}">${esc(e.result || '')}</span> ${esc(e.score)}</td><td class="num">${e.stats.minutes}${e.stats.started ? '' : ' <span class="note">sub</span>'}</td><td class="num">${e.stats.totalGoals}</td><td class="num">${e.stats.goalAssists}</td><td class="num">${e.stats.totalShots ?? '–'}</td><td class="num">${e.stats.shotsOnTarget ?? '–'}</td><td class="num">${e.stats.yellowCards ? '🟨'.repeat(e.stats.yellowCards) : ''}${e.stats.redCards ? '🟥' : ''}</td>${P.role === 'G' ? `<td class="num">${e.stats.saves}</td>` : ''}</tr>`).join('')}</tbody></table></div>
+    <div class="note">From ESPN match reports. "–" means that report didn't include player shots, so NP left that match out of his shot rates.</div></section>`;
+}
+
+/* ---------- Goal threats (overview) and the Goal scorers board (deep research) ---------- */
+function soccerThreats(R){
+  const g = R.g, list = (R.sprops || []).filter(x => x.stat === 'goal_scorer_anytime').sort((a, b) => b.p - a.p).slice(0, 4);
+  if (!list.length) return '';
+  return `<section class="sec"><div class="sechead"><h2><span class="kick">Most likely to score · NP's own numbers</span>Goal Threats</h2><a class="linkbtn" href="#r-${g.id}" data-rtab="intel" data-hl="">Every player</a></div>
+    <div class="gthreat">${list.map(x => { const P = x.sp, tc = teamColor(g[P.side]); return `<a class="gt-c" href="${plHref(g.id, P.id)}" style="--tc:${tc}">${avatar(P.player, '', tc)}<div class="gt-t"><b>${esc(P.player.name)}</b><small>${esc(g[P.side].short)} · ${esc(SOC_ROLE_NAME[P.role])}${P.lu === 'starter' ? ' · starting' : ''}</small></div><div class="gt-p"><b>${socPct(P.p.goal)}</b><small>${fairStr(P.p.goal)}</small></div></a>`; }).join('')}</div></section>`;
+}
+function soccerScorersHtml(R){
+  const g = R.g, sp = (R.spl || []).filter(P => P.role !== 'G' && P.expMin >= 15);
+  if (!sp.length) return `<div class="panel note empty-np">${R.soccer?.recent ? 'NP couldn\'t read player data from these teams\' recent match reports.' : 'Recent match reports are still loading.'}</div>`;
+  const row = (P, i) => { const x = (R.sprops || []).find(y => y.playerId === P.id && y.stat === 'goal_scorer_anytime'), id = 'gsw' + hsh(g.id + P.id), tc = teamColor(g[P.side]);
+    return `<div class="gs-r" style="--tc:${tc}"><span class="gs-i">${i + 1}</span><a class="pl plink" href="${plHref(g.id, P.id)}">${avatar(P.player, '', tc)}<span><b>${esc(P.player.name)}</b><small>${esc(g[P.side].short)} · ${esc(SOC_ROLE_NAME[P.role])} · ${Math.round(P.expMin)}' expected${P.lu === 'starter' ? ' · ✓ starting' : P.lu === 'bench' ? ' · bench' : ''}</small></span></a>
+      <div class="gs-n"><span><i>Score</i><b>${socPct(P.p.goal)}</b></span><span><i>2+</i><b>${socPct(P.p.two)}</b></span><span><i>Assist</i><b>${socPct(P.p.ast)}</b></span><span><i>Shots</i><b>${P.lam.sh != null ? fmt1(P.lam.sh) : '–'}</b></span></div>
+      <div class="gs-a">${x ? togBtn(id, 'Why?') + slipBtn(spLeg(x, g.id)) : ''}</div></div>${x ? `<div class="whybox" id="${id}" hidden>${soccerTraceHtml(P, R, 'goal_scorer_anytime')}</div>` : ''}`; };
+  return `<div class="note">Every outfield player in the teams' recent match reports, ranked by NP's chance to score in this match. ${Object.keys(R.lineup || {}).length ? 'Lineups are confirmed.' : 'Lineups aren\'t out yet, so minutes come from each player\'s recent starts and sub appearances.'}</div>
+    <div class="gs">${moreList('gs' + g.id, sp.map(row), 12)}</div>`;
+}
+/* ---------- team dossier ---------- */
+function soccerDossier(R){
+  const g = R.g, S = R.soccer || {}, D = R.D, f = S.form || {};
+  const card = side => { const t = g[side], F = f[side], rk = S.rank?.[side], ms = (S.recent?.[side] || []), tc = teamColor(t);
+    if (!F) return `<div class="dos" style="--tc:${tc}"><div class="dos-h">${teamLogo(t, '')}<b>${esc(t.name)}</b></div><div class="note">No recent match reports.</div></div>`;
+    const home = ms.filter(m => m.atVs === 'vs'), away = ms.filter(m => m.atVs === '@' || m.atVs === 'at');
+    const rec = l => { const w = l.filter(m => m.result === 'W').length, d = l.filter(m => m.result === 'D').length; return `${w}-${d}-${l.length - w - d}`; };
+    const gfga = l => l.length ? `${fmt1(avgArr(l.map(m => m.gf)))}–${fmt1(avgArr(l.map(m => m.ga)))}` : '–';
+    let unb = 0; for (const m of ms){ if (m.result === 'L') break; unb++; } let scr = 0; for (const m of ms){ if (!(m.gf > 0)) break; scr++; }
+    const gdMax = Math.max(3, ...ms.map(m => Math.abs((m.gf ?? 0) - (m.ga ?? 0))));
+    return `<div class="dos" style="--tc:${tc}"><div class="dos-h">${teamLogo(t, '')}<div><b>${esc(t.name)}</b><small>${rk ? `${ordinal(rk.rank)} · ${rk.pts} pts · ${rk.w}-${rk.d}-${rk.l} · GD ${rk.gd > 0 ? '+' : ''}${rk.gd}` : 'Not in a league table here'}</small></div></div>
+      <div class="dos-form">${ms.slice().reverse().map(m => { const gd = (m.gf ?? 0) - (m.ga ?? 0); return `<span class="df r-${m.result || 'x'}" title="${esc(`${fmtDay(m.date)} ${m.atVs || ''} ${m.opp || ''} ${m.gf}-${m.ga}${m.comp ? ' · ' + m.comp : ''}`)}"><i style="height:${(8 + Math.abs(gd)/gdMax*26).toFixed(0)}px"></i><b>${esc(m.result || '?')}</b><small>${esc(m.opp || '')}</small></span>`; }).join('')}</div>
+      <div class="dos-k"><div><b>${fmt1(F.gf)}</b><span>scored</span></div><div><b>${fmt1(F.ga)}</b><span>conceded</span></div><div><b>${F.shots != null ? fmt1(F.shots) : '–'}</b><span>shots</span></div><div><b>${F.sot != null ? fmt1(F.sot) : '–'}</b><span>on target</span></div><div><b>${F.poss != null ? Math.round(F.poss) + '%' : '–'}</b><span>possession</span></div><div><b>${F.cornersFor != null ? fmt1(F.cornersFor) : '–'}</b><span>corners</span></div></div>
+      <ul class="dos-l"><li><span>Home</span><b>${rec(home)}</b><small>${gfga(home)} a match (${home.length})</small></li><li><span>Away</span><b>${rec(away)}</b><small>${gfga(away)} a match (${away.length})</small></li>
+        <li><span>Unbeaten run</span><b>${unb}</b><small>${unb === ms.length ? 'every match shown' : 'matches'}</small></li><li><span>Scored in</span><b>${scr}</b><small>straight</small></li>
+        <li><span>Clean sheets</span><b>${F.cleanSheets}/${F.n}</b><small></small></li><li><span>Both scored</span><b>${F.btts}/${F.n}</b><small>Over 2.5: ${F.over25}/${F.n}</small></li></ul></div>`; };
+  const h2h = (D.h2h || []).slice(0, 6);
+  const h2hHtml = h2h.length ? `<h3>Head to head</h3><div class="rows">${h2h.map(e => `<div class="h2h-r"><span class="note">${esc(fmtDay(e.date))}</span><b>${esc(e.home)}</b><span class="mono">${e.hs}–${e.as}</span><b>${esc(e.away)}</b><span class="note">${esc(e.comp || '')}</span></div>`).join('')}</div><div class="note">Recent meetings only; older ones matter less because squads change.</div>` : '';
+  return `<div class="dossier">${card('home')}${card('away')}</div>${h2hHtml}<div class="note">From each team's last ${Math.max(f.home?.n || 0, f.away?.n || 0)} matches in ESPN's match reports (all competitions ESPN lists). xG isn't in the free data, so shots and shots on target stand in for chance quality.</div>`;
+}
+function soccerIntelHtml(R){
+  return tabsHtml('sintel' + R.g.id, [['gs', '⚽ Goal scorers', soccerScorersHtml(R)], ['dos', '🗂️ Team dossier', soccerDossier(R)], ['radar', '📡 Player radar', soccerRadar(R)]]);
+}
+function soccerRadar(R){
+  const g = R.g, sp = R.spl || []; if (!sp.length) return '<div class="panel note empty-np">No player data yet.</div>';
+  const t = side => { const l = sp.filter(P => P.side === side).sort((a, b) => b.expMin - a.expMin || b.mins - a.mins);
+    return `<h3>${teamLogo(g[side], 'sm')} ${esc(g[side].name)}</h3><div class="tablewrap"><table class="sortable"><thead><tr><th>Player</th><th class="num">Starts</th><th class="num">Min</th><th class="num">G</th><th class="num">A</th><th class="num">Sh/90</th><th class="num">SoT/90</th><th class="num">Cards</th><th class="num">Exp. min</th><th class="num">Score %</th></tr></thead><tbody>
+      ${l.map(P => { const lg = R.logs[P.id] || []; return `<tr class="click" data-player="${P.id}" data-game="${g.id}"><td><div class="pl">${avatar(P.player)}<div><b>${esc(P.player.name)}</b><div class="note">${esc(P.pos || SOC_ROLE_NAME[P.role])}</div></div></div></td><td class="num">${P.starts}/${P.N}</td><td class="num">${P.mins}</td><td class="num">${lg.reduce((s, e) => s + e.stats.totalGoals, 0)}</td><td class="num">${lg.reduce((s, e) => s + e.stats.goalAssists, 0)}</td><td class="num">${P.per90.sh != null ? P.per90.sh.toFixed(1) : '–'}</td><td class="num">${P.per90.sot != null ? P.per90.sot.toFixed(1) : '–'}</td><td class="num">${lg.reduce((s, e) => s + e.stats.cards, 0)}</td><td class="num">${Math.round(P.expMin)}</td><td class="num">${P.role === 'G' ? '–' : socPct(P.p.goal)}</td></tr>`; }).join('')}</tbody></table></div>`; };
+  return `${t('home')}${t('away')}<div class="note">Per-90 numbers are his raw rates; NP's chances use shrunk rates so a lucky small sample doesn't run away.</div>`;
+}
+
 const RESEARCH_NOTES = {
   '401872964': { at:'Oct 1, 2026, 2:45 PM ET', items:[
     'Line movement at several books: Pittsburgh opened -3 and is now -2.5; the total opened 37.5 and has risen to 38.5 (TheSpread, updated 2:09 PM ET).',
@@ -3982,11 +4260,12 @@ async function analyzeGame(g, { force = false, useOA = false, onStep = ()=>{} } 
   if (sport !== 'soccer' && pids.length){ onStep(`Pulling game logs for ${plural(pids.length,'player')}…`); const arr = await pool(pids, 6, id => viaProvider('playerData','gamelog', sport, id).then(r=>r.data).catch(()=>[])); pids.forEach((id,i) => logs[id] = arr[i] || []); }
   // soccer research
   let soccer = null;
-  if (sport === 'soccer'){ onStep('Researching form, corners, cards and the table…'); try { soccer = await soccerContext(g, D); } catch(e){ dq.push({ lvl:'warn', t:'Recent soccer match stats could not be loaded.' }); } }
+  if (sport === 'soccer'){ onStep('Reading recent match reports: form, players, corners, cards…'); try { soccer = await soccerContext(g, D); } catch(e){ dq.push({ lvl:'warn', t:'Recent soccer match stats could not be loaded.' }); } }
   onStep('Running the models and checking context…');
   let npf = null; try { NPM.ensure(sport, g.league); npf = NPM.predict(g); if (npf) npf.q = npmQuality(npf, D, g); } catch(e){ npf = null; }
   const gm = gameModel(g, D, book, { weather, soccer, npf });
   const R = { g, D, gm, book, idx, logs, pm:new Map(), tdInfo:{}, soccer, lineup, weather, sources, at:Date.now() };
+  if (sport === 'soccer'){ try { soccerAttach(R); const n = (R.spl || []).length; dq.push({ lvl:n ? 'ok' : 'warn', t:n ? `Player data for ${plural(n, 'player')} from recent match reports; ${plural((R.sprops || []).length, 'player prop')} priced by NP.` : 'No player data in the recent match reports.' }); } catch(e){ console.warn('soccer players', e); } }
   if (sport === 'nfl' && g.state === 'pre'){ try { await tdModel(R); } catch(e){} }   // the TD model first, so TD props and the TD tab share one number
   R.cands = buildCandidates(R); R.cands.forEach(c => c.gid = g.id);
   if (R.tdm) try { tdPrice(R); } catch(e){}
@@ -4016,7 +4295,7 @@ async function analyzeGame(g, { force = false, useOA = false, onStep = ()=>{} } 
   if (D.injuries && (D.injuries.home || D.injuries.away)) dq.push({ lvl:'ok', t:'Injury report loaded.' }); else if (sport!=='soccer') dq.push({ lvl:'warn', t:'No injury report found yet.' });
   if (sport === 'soccer') dq.push({ lvl: Object.keys(lineup).length ? 'ok' : 'warn', t: Object.keys(lineup).length ? 'Confirmed lineups loaded.' : 'Lineups not announced yet (usually about an hour before kickoff). Soccer injury lists are not in the free data.' });
   if (sport === 'nfl') dq.push({ lvl:'warn', t:'Not in free sources: snap %, routes, red-zone/goal-line usage. Shown as missing, never guessed.' });
-  if (sport === 'soccer') dq.push({ lvl:'warn', t:'Not in free sources: xG/xGA, referee card history, player xA/key passes.' });
+  if (sport === 'soccer') dq.push({ lvl:'warn', t:'Not in free sources: xG/xGA, referee card history, player xA/key passes, penalty takers, sportsbook player prices.' });
   if (weather) dq.push({ lvl:'ok', t:`Weather from ${weather.source}.` });
   if (NET.proxy) dq.push({ lvl:'warn', t:'Some requests used the backup connection.' });
   R.dq = dq; R.outlook = outlookText(R); R.ms = Date.now() - t0; R.at = Date.now();
@@ -4249,7 +4528,7 @@ function hubNav(g, active){
   const items = [['picks', 'Overview', '#g-' + g.id], ['research', 'Deep research', '#r-' + g.id], ['players', 'Players', '#gp-' + g.id]];
   const tab = isLive(g) ? 'Live' : isFinal(g) ? 'Final' : getLocalGameDate(g.date) === todayLocal() ? 'Today' : 'Upcoming', tabHref = isLive(g) ? '#live' : isFinal(g) || getLocalGameDate(g.date) === todayLocal() ? '#' : '#upcoming';
   return `<nav class="crumbs" aria-label="Breadcrumb"><a href="${tabHref}">${esc(tab)}</a><span>/</span><span class="cr-lg">${g.sport === 'soccer' ? leagueBadge(g.league, g.leagueName, 'sm') : ''}${esc(g.sport === 'soccer' && g.leagueName ? g.leagueName : SPORT[g.sport].label)}</span><span>/</span><a href="#g-${g.id}">${esc(matchup(g))}</a></nav>
-    <nav class="hub" aria-label="This game" style="${tcVars(g)}">${items.map(([k, l, h]) => `<a href="${h}"${k === active ? ' aria-current="page"' : ''}>${esc(l)}</a>`).join('')}${g.sport === 'nfl' ? `<a href="#r-${g.id}" data-rtab="td" data-hl=""${active === 'td' ? ' aria-current="page"' : ''}>TD scorers</a>` : ''}</nav>`;
+    <nav class="hub" aria-label="This game" style="${tcVars(g)}">${items.map(([k, l, h]) => `<a href="${h}"${k === active ? ' aria-current="page"' : ''}>${esc(l)}</a>`).join('')}${g.sport === 'nfl' ? `<a href="#r-${g.id}" data-rtab="td" data-hl=""${active === 'td' ? ' aria-current="page"' : ''}>TD scorers</a>` : g.sport === 'soccer' ? `<a href="#r-${g.id}" data-rtab="intel" data-hl=""${active === 'intel' ? ' aria-current="page"' : ''}>Goal scorers</a>` : ''}</nav>`;
 }
 /* ---------- one reusable "go deeper" button (the yellow standard) ---------- */
 const QUIPS = ['Updating the read…','NP is recalculating…','Checking the latest data…','Reading their playbook…','Shopping every line…','Checking the injury report…','Running the numbers…','Finding where the book slipped…','Crunching game logs…','Pulling the film…','Charting the matchups…','Asking the weather…','Counting red-zone looks…'];
@@ -4680,6 +4959,7 @@ function gameOverview(R, ctx){
   const injLine = s => outs(s).length ? `<div class="ov-inj">${teamLogo(g[s],'sm')}${outs(s).map(x => `<span class="chip-s"><b>${esc(x.pos || '')}</b> ${esc(x.name)} <i>${esc(x.status)}</i></span>`).join('')}</div>` : '';
   const proj = gm?.ttMean && gm.inputs?.market ? `<div class="ov-score" style="${tcVars(g)}"><div class="os a">${teamLogo(g.away,'')}<b>${fmt1(gm.ttMean.away)}</b><span>${esc(g.away.short)}</span></div><div class="os-m"><small>Projected score</small><span>${g.sport === 'soccer' ? 'expected goals' : 'from the posted lines'}</span></div><div class="os h"><b>${fmt1(gm.ttMean.home)}</b>${teamLogo(g.home,'')}<span>${esc(g.home.short)}</span></div></div>` : '';
   return `<div class="ov">${R.np ? `<section class="sec npsec"><div class="sechead"><h2><span class="kick">What NP thinks happens</span>The call</h2></div>${npCard(R)}</section>` : ''}
+    ${R.g.sport === 'soccer' ? soccerThreats(R) : ''}
     <div class="ov-grid"><div class="ov-main">${proj}${lineCompare(R)}<div class="outlook">${esc(R.outlook || '')}</div></div>
       <div class="ov-side">${taleOfTape(R, { max:10 })}</div></div>
     ${top.length ? `<section class="sec"><div class="sechead"><h2><span class="kick">Best bets in this game</span>NP's Shortlist</h2><a class="linkbtn" data-tabjump="g-${g.id}:bets" href="javascript:void 0">All ${R.ranked.length} ranked bets</a></div><div class="bets two">${top.map((c, i) => betCard(c, R, ctx + 'ov', { top:i === 0, tag:i === 0 ? topTag(c) : i === 1 ? 'Next best' : 'Also good' })).join('')}</div></section>` : '<div class="panel note">No lines are posted for this game yet. Picks fill in as books post markets.</div>'}
@@ -4852,7 +5132,7 @@ async function renderResearch(id){
     <div class="mk"><span class="lbl">Weather</span><b>${R.weather ? `${R.weather.temp!=null?Math.round(R.weather.temp)+'°F':''} ${R.weather.wind!=null?Math.round(R.weather.wind)+' mph wind':''}` : (g.venue?.indoor?'Indoors':NA)}</b><div class="mv">${R.weather?`${R.weather.gust?`gusts ${Math.round(R.weather.gust)} · `:''}${R.weather.rain!=null?R.weather.rain+'% rain · ':''}${esc(R.weather.source)}`:''}</div></div>
     <div class="mk"><span class="lbl">Venue</span><b style="font-size:14px">${esc(g.venue?.name || 'Venue not listed')}</b><div class="mv">${esc(g.venue?.city||'')}</div></div></div>`;
   const players = Object.keys(R.logs).map(pid => ({ pid, info:R.idx[pid], logs:R.logs[pid] })).filter(x => x.info && x.logs.length);
-  const keyStats = { nfl:[['pass_yds','Pass'],['rush_yds','Rush'],['reception_yds','Rec'],['receptions','REC'],['targets','TGT'],['carries','CAR']], nba:[['points','PTS'],['rebounds','REB'],['assists','AST'],['threes','3PM'],['minutes','MIN']], mlb:[['hits','H'],['total_bases','TB'],['rbis','RBI'],['pitcher_strikeouts','K']], nhl:[['goals','G'],['assists','A'],['shots_on_goal','SOG'],['saves','SV']] }[g.sport] || [];
+  const keyStats = { nfl:[['pass_yds','Pass'],['rush_yds','Rush'],['reception_yds','Rec'],['receptions','REC'],['targets','TGT'],['carries','CAR']], nba:[['points','PTS'],['rebounds','REB'],['assists','AST'],['threes','3PM'],['minutes','MIN']], mlb:[['hits','H'],['total_bases','TB'],['rbis','RBI'],['pitcher_strikeouts','K']], nhl:[['goals','G'],['assists','A'],['shots_on_goal','SOG'],['saves','SV']], soccer:[['goals','G'],['assists_ct','A'],['shots','SH'],['shots_on_target','SOT'],['minutes','MIN']] }[g.sport] || [];
   const avgN = (logs, st, n) => { const v = logs.slice(0,n).map(x=>logVal(g.sport,x,st)).filter(x=>x!=null); return v.length ? fmt1(avgArr(v)) : NA; };
   const playerTable = players.length && keyStats.length ? `<div class="tablewrap"><table class="sortable"><thead><tr><th>Player</th>${keyStats.map(([,l])=>`<th class="num">${l} L5</th><th class="num">${l} L10</th>`).join('')}</tr></thead><tbody>
     ${players.map(x => `<tr class="click" data-player="${x.pid}" data-game="${g.id}"><td><div class="pl">${avatar(x.info.player)}<div><b>${esc(x.info.player.name)}</b><div class="note">${esc(x.info.player.pos)} · ${esc(g[x.info.side].abbr)}</div></div></div></td>${keyStats.map(([s])=>`<td class="num">${avgN(x.logs,s,5)}</td><td class="num">${avgN(x.logs,s,10)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
@@ -4885,6 +5165,7 @@ async function renderResearch(id){
     ['moves','Line movement', movesBoard(R, hist)],
     ['odds','Odds comparison', `${oddsCompare(R)}<h3>Every market</h3>${market}`],
     ...(g.sport === 'nfl' ? [['td','TD scorers', tdScorersHtml(R)]] : []),
+    ...(g.sport === 'soccer' ? [['intel','Scouting', soccerIntelHtml(R)]] : []),
     ['model','Model', `<div class="stack">${recs.map(c => `<div class="panel stack small"><div class="row" style="justify-content:space-between"><b>${esc(c.label)} ${priceStr(c)}</b>${strengthPill(c.quality)}</div>
       <div><b>Why it works.</b> ${esc(whyText(R, c))}</div><div><b>Why it could fail.</b> ${failCase(R,c).map(esc).join(' ')}</div>
       <div class="nums"><div><b>${c.model?.kind==='dist'?fmt1(c.model.proj):NA}</b><span>Projection</span></div><div><b>${pct(c.p,0)}</b><span>Model prob.</span></div><div><b>${impStr(c)}</b><span>Implied</span></div><div><b>${evStr(c)}</b><span>Edge · ${esc(c.risk)} risk</span></div></div></div>`).join('')}</div>
@@ -4899,7 +5180,7 @@ async function renderResearch(id){
   ];
   paint(`${hubNav(g, 'research')}
     <div class="gh slim" style="${tcVars(g)}"><div class="gh-t">${teamLogo(g.away,'')}<div class="gh-mid"><div class="vs">${esc(g.away.short)} <span class="muted">@</span> ${esc(g.home.short)}</div><div class="note">Deep research · ${esc(fmtDayLong(g.date))} ${esc(timeOnly(g.date))} · analysis ${agoEl(R.at)}</div></div>${teamLogo(g.home,'')}</div>${R.wp ? wpBar(R, { sm:true, label:false }) : ''}</div>
-    <div class="rsx" style="${tcVars(g)}">${tabsHtml('research', tabs.filter(t => t[0] !== 'td' && t[0] !== 'sources').concat(tabs.filter(t => t[0] === 'td' || t[0] === 'sources')))}</div>`);
+    <div class="rsx" style="${tcVars(g)}">${tabsHtml('research', tabs.filter(t => t[0] === 'intel').concat(tabs.filter(t => t[0] !== 'td' && t[0] !== 'sources' && t[0] !== 'intel'), tabs.filter(t => t[0] === 'td' || t[0] === 'sources')))}</div>`);
   if (g.sport === 'nfl'){ const had = !!R.tdm; fillTD(R, '#tdbox', () => tdListHtml(R, 'td' + g.id)).then(() => { if (!had && R.tdm && location.hash === '#r-' + id) renderResearch(id); }); }   // re-render once so every skill player's logs fill the stat tabs
   headerSync();
 }
@@ -4982,6 +5263,7 @@ function pOverStats(d, line, mult = 1){
   return clamp(d.n >= 6 ? 0.5*emp + 0.5*nrm : 0.35*emp + 0.65*nrm, 0.03, 0.92);   // short samples lean on the smoother normal estimate
 }
 function statProps(R){
+  if (R.g.sport === 'soccer') return R.sprops || [];
   if (R._syn && R._synAt === R.at && R._synN === Object.keys(R.logs).length) return R._syn;
   const g = R.g, keys = Object.keys(SPORT[g.sport]?.log || {}).filter(k => !SYN_SKIP.test(k)), out = [];
   const posted = new Set(R.cands.filter(c => c.playerId && !c.isAlt).map(c => c.playerId + '|' + c.stat));
@@ -5351,7 +5633,8 @@ async function renderPlayer(gid, pid){
   paint(`${hubNav(g, 'players')}
     ${playerHero(R, { ...p, id:pid }, side, status)}${R.isLive && boxLine(R, pid) ? `<div class="note"><span class="pill bad">● Live</span> ${esc(boxLine(R, pid))}</div>` : ''}
     ${liveStatsBar(R, pid, rows)}
-    <section class="sec"><div class="sechead"><h3>Best bet for this player</h3></div>${best ? `<div class="bets two">${betCard(best, R, ctx, { top:true, tag:topTag(best, 'Best bet') })}</div>` : `<div class="panel note">No markets available yet. They show up here as soon as books post lines for him.</div>`}</section>
+    ${g.sport === 'soccer' ? soccerPlayerCard(R, pid) : ''}
+    <section class="sec"${g.sport === 'soccer' && !best ? ' hidden' : ''}><div class="sechead"><h3>Best bet for this player</h3></div>${best ? `<div class="bets two">${betCard(best, R, ctx, { top:true, tag:topTag(best, 'Best bet') })}</div>` : `<div class="panel note">No markets available yet. They show up here as soon as books post lines for him.</div>`}</section>
     ${rows.length ? `<section class="sec">${tabsHtml('pl' + gid + pid, tabs)}</section>` : ''}
     <div class="actions">${goBtn('Deep research', `data-pdeep="${esc(gid)}|${esc(pid)}"`)}</div>`);
   headerSync();
@@ -6503,7 +6786,9 @@ function npBuilds(res){
   propBuild('mlb', 'hits', '⚾', 'Hit Parade', 'hits and total-base overs', over(/^(hits|total_bases)$/), { tone:'green' });
   propBuild('nhl', 'sog', '🥅', 'Shot Clock', 'shots-on-goal overs', over(/^shots_on_goal$/), { tone:'blue' });
   propBuild('nhl', 'pts', '🚨', 'Point Streak', 'points, goals and assists', over(/^(points|goals|assists)$/), { tone:'fire', pmin:0.45 });
-  propBuild('soccer', 'goal', '⚽', 'Goal Hunt', 'scorers and shots on target', c => /^(goal_scorer_anytime|goals|shots_on_target)$/.test(c.stat || '') && c.side !== 'under', { tone:'gold', pmin:0.4 });
+  propBuild('soccer', 'goal', '⚽', 'Goal Hunt', 'likeliest scorers on the slate', c => c.stat === 'goal_scorer_anytime', { tone:'gold', pmin:0.18, max:3, rel:0.7 });
+  propBuild('soccer', 'shots', '🎯', 'Shot Callers', 'shots and shots-on-target overs', c => /^(shots|shots_on_target)$/.test(c.stat || ''), { tone:'blue', pmin:0.55 });
+  propBuild('soccer', 'maker', '🪄', 'Playmakers', 'likeliest assisters', c => c.stat === 'assists', { tone:'moon', pmin:0.1, max:3, rel:0.65 });
   // ---- every sport: sides and value from the NP read ----
   const np = res.filter(R => R.np?.bestWay && R.g.state === 'pre' && ok(R.g.id, R.np.bestWay.label)).map(R => ({ R, N:R.np, leg:slipLeg(R.np.bestWay, R.g.id) }));
   const safe = npCurate(np.filter(x => x.N.bestWay.ev >= 0 && x.N.agree.n >= Math.max(2, x.N.agree.of - 0) && x.N.pick.probFinal >= 0.55).map(x => ({ ...x, p:x.N.bestWay.p, score:x.N.score100/100 + x.N.bestWay.ev, why:`${x.N.pick.text} · grade ${x.N.grade} · ${x.N.agree.n}/${x.N.agree.of} models agree` })), { min:2, max:4, rel:0.8, perGame:1 });

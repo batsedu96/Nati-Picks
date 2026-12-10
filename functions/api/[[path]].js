@@ -128,6 +128,7 @@ const RULES = [
   { name:'ESPN scoreboard', provider:'espn', re:new RegExp(`^https://site\\.api\\.espn\\.com/apis/site/v2/sports/${SPORT_PATH}/scoreboard$`), q:['dates','limit'], ttl:scoreboardTtl },
   { name:'ESPN summary', provider:'espn', re:new RegExp(`^https://site\\.api\\.espn\\.com/apis/site/v2/sports/${SPORT_PATH}/summary$`), q:['event'], ttl:summaryTtl, persist:3650*864e5, persistFinal:true },
   { name:'ESPN roster', provider:'espn', re:new RegExp(`^https://site\\.api\\.espn\\.com/apis/site/v2/sports/${SPORT_PATH}/teams/\\d{1,6}/roster$`), q:[], ttl:() => 12*3600e3, persist:12*3600e3 },
+  { name:'ESPN team schedule', provider:'espn', re:/^https:\/\/site\.api\.espn\.com\/apis\/site\/v2\/sports\/soccer\/[a-z0-9._-]{2,24}\/teams\/\d{1,6}\/schedule$/, q:['season','fixture'], ttl:() => 6*3600e3, persist:6*3600e3 },
   { name:'ESPN standings', provider:'espn', re:/^https:\/\/site\.api\.espn\.com\/apis\/v2\/sports\/soccer\/[a-z0-9._-]{2,24}\/standings$/, q:['season'], ttl:() => 6*3600e3, persist:6*3600e3 },
   { name:'ESPN game log', provider:'espn', re:new RegExp(`^https://site\\.web\\.api\\.espn\\.com/apis/common/v3/sports/${SPORT_PATH}/athletes/\\d{1,10}/gamelog$`), q:['season'], ttl:() => 6*3600e3, persist:6*3600e3 },
   { name:'ESPN odds', provider:'espn', re:/^https:\/\/sports\.core\.api\.espn\.com\/v2\/sports\/[a-z-]{3,20}\/leagues\/[a-z0-9._-]{2,30}\/events\/\d{1,12}\/competitions\/\d{1,12}\/odds(\/\d{1,6})?$/, q:['lang','region'], ttl:() => 120e3 },
