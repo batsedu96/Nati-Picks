@@ -370,10 +370,30 @@ async function savePrediction(env, req){
   const g = await env.NP_DB.prepare('SELECT start, status, sport FROM games WHERE id = ?1').bind(String(b.gid)).first();
   if (!g) throw Object.assign(new Error('unknown game'), { status:404 });
   if (g.status !== 'scheduled' && g.status !== 'delayed' || Date.parse(g.start) <= Date.now()) throw Object.assign(new Error('game has started; predictions are frozen'), { status:409 });
-  const picks = Array.isArray(b.picks) ? b.picks.slice(0, 20).filter(x => x && typeof x.p === 'number' && x.p > 0 && x.p < 1).map(x => ({ id:String(x.id).slice(0, 120), label:String(x.label || '').slice(0, 120), p:x.p, dec:typeof x.dec === 'number' && x.dec > 1 && x.dec < 100 ? x.dec : null })) : [];
+  const picks = Array.isArray(b.picks) ? b.picks.slice(0, 20).filter(x => x && typeof x.p === 'number' && x.p > 0 && x.p < 1).map(x => { const s = v => v == null ? null : String(v).slice(0, 40), n = v => typeof v === 'number' && isFinite(v) ? v : null;
+    return { id:String(x.id).slice(0, 120), label:String(x.label || '').slice(0, 120), p:x.p, dec:typeof x.dec === 'number' && x.dec > 1 && x.dec < 100 ? x.dec : null,
+      kind:s(x.kind), market:s(x.market), stat:s(x.stat), side:s(x.side), line:n(x.line), playerId:s(x.playerId), team:s(x.team), period:s(x.period) }; }) : [];
   await env.NP_DB.prepare(`INSERT INTO predictions (gid, model, made_at, start, sport, wp, mkt, feats, picks) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9)
     ON CONFLICT(gid, model) DO UPDATE SET made_at=?3, wp=?6, mkt=?7, feats=?8, picks=?9 WHERE outcome IS NULL`).bind(String(b.gid), b.model, Date.now(), g.start, g.sport, JSON.stringify(b.wp), b.mkt ? JSON.stringify(b.mkt) : null, JSON.stringify(b.feats || null).slice(0, 2000), JSON.stringify(picks)).run();
   return { saved:true };
+}
+/* track record: every stored pregame prediction for games that started in a date window, with the final scores the
+   server recorded itself. Read-only; nothing here can change an outcome. */
+async function record(env, q){
+  if (!env.NP_DB) return { configured:false, rows:[] };
+  const d = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') ? s : null, from = d(q.get('from')), to = d(q.get('to'));
+  if (!from || !to || to < from) throw Object.assign(new Error('bad dates'), { status:400 });
+  if ((Date.parse(to) - Date.parse(from))/864e5 > 92) throw Object.assign(new Error('range too long'), { status:400 });
+  const rows = (await env.NP_DB.prepare(`SELECT p.gid, p.model, p.made_at, p.sport, p.wp, p.mkt, p.picks, p.outcome, g.league, g.start, g.local_date, g.status, g.home_id, g.away_id, g.home, g.away, g.home_score, g.away_score,
+      th.abbr AS home_abbr, th.logo AS home_logo, th.color AS home_color, ta.abbr AS away_abbr, ta.logo AS away_logo, ta.color AS away_color
+    FROM predictions p JOIN games g ON g.id = p.gid LEFT JOIN teams th ON th.key = g.sport || ':' || g.home_id LEFT JOIN teams ta ON ta.key = g.sport || ':' || g.away_id
+    WHERE g.local_date >= ?1 AND g.local_date <= ?2 ORDER BY g.start DESC, p.made_at DESC LIMIT 4000`).bind(from, to).all()).results || [];
+  const seen = new Set(), out = [];
+  for (const r of rows){ if (seen.has(r.gid)) continue; seen.add(r.gid);   // newest model's prediction per game
+    let wp = null, mkt = null, picks = []; try { wp = JSON.parse(r.wp); mkt = r.mkt ? JSON.parse(r.mkt) : null; picks = JSON.parse(r.picks || '[]'); } catch(e){}
+    out.push({ gid:r.gid, model:r.model, madeAt:r.made_at, sport:r.sport, league:r.league, start:r.start, date:r.local_date, status:r.status, outcome:r.outcome, wp, mkt, picks,
+      home:{ id:r.home_id, name:r.home, abbr:r.home_abbr, logo:r.home_logo, color:r.home_color, score:r.home_score }, away:{ id:r.away_id, name:r.away, abbr:r.away_abbr, logo:r.away_logo, color:r.away_color, score:r.away_score } }); }
+  return { configured:true, from, to, rows:out };
 }
 async function metrics(env){
   if (!env.NP_DB) return { configured:false };
@@ -407,6 +427,7 @@ export async function onRequest(ctx){
     if (req.method === 'GET' && path === 'hist'){ const r = await hist(env, ctx, u.searchParams); return json(r.body, 200, { 'x-np-cache':r.cache, 'cache-control':r.body.closed ? 'public, max-age=86400' : 'no-store' }); }
     if (req.method === 'POST' && path === 'predictions') return json(await savePrediction(env, req));
     if (req.method === 'GET' && path === 'metrics') return json(await metrics(env));
+    if (req.method === 'GET' && path === 'record') return json(await record(env, u.searchParams));
     return json({ error:'not found' }, 404);
   } catch(e){
     return json({ error:String(e.message || 'error').slice(0, 200), retryAt:e.retryAt || null }, e.status || 500);

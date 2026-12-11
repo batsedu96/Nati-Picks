@@ -1425,13 +1425,40 @@ table.audit td{font-size:12.5px}
 .wt .sd-add{--t1:#FFD43B}
 @media (max-width:640px){ .wt-l li{grid-template-columns:18px auto minmax(0,1fr) auto} .wt-l .wt-g,.wt-l small{display:none} .slot-b{margin-left:0} }
 .hdots{display:inline-flex;gap:3px;align-items:center;margin-right:6px}.hdots i{width:7px;height:7px;border-radius:50%;background:#FF5A6E;opacity:.75}.hdots i.h{background:#2BD48A;opacity:1}
+
+/* ===== the Ledger + feedback loop ===== */
+.mainnav a.nav-rec{color:#47E3A0}.mainnav a.nav-rec[aria-current="true"]{color:var(--ink)}
+.rec-strip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border-radius:14px;text-decoration:none;color:var(--ink);background:linear-gradient(90deg,rgba(43,212,138,.12),rgba(255,90,110,.06));border:1px solid rgba(43,212,138,.3);transition:transform .15s}
+.rec-strip:hover{transform:translateY(-1px)}.rs-k{font:800 12px var(--f-display);letter-spacing:.12em;text-transform:uppercase;color:#47E3A0}.rec-strip b{font:800 20px var(--f-display)}.rec-strip span{font-size:12.5px;color:var(--soft)}.rec-strip em{margin-left:auto;font-style:normal;font-weight:700;font-size:12.5px;color:#FF8A98}
+.rec-weeks{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.rec-weeks button{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;padding:7px 11px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.rec-weeks button[aria-pressed="true"]{border-color:var(--sun,#FFD43B);background:rgba(255,212,59,.1)}.rec-weeks b{font-size:12.5px}.rec-weeks small{font-size:11px;color:var(--muted)}
+.rec-trend{width:100%;height:auto;max-height:210px;display:block}.rec-trend .tb-c{fill:#5FA8FF}.rec-trend .tb-k{fill:#FFD43B}.rec-trend .tb-50{stroke:rgba(255,255,255,.25);stroke-dasharray:4 4}.rec-trend .tb-x{fill:var(--muted);font-size:10px;text-anchor:middle}
+.rec-leg{display:flex;gap:14px;font-size:12px;color:var(--soft);margin-top:4px}.rec-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}.rec-leg i.c{background:#5FA8FF}.rec-leg i.k{background:#FFD43B}
+.rec-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.rc{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.rc-k{font-size:12px;color:var(--muted)}.rc b{font:900 36px/1 var(--f-display)}.rc b.pos{color:#47E3A0}.rc b.neg{color:#FF8A98}.rc small{font-size:12px;color:var(--soft)}
+.rc-bar{position:relative;display:block;height:8px;border-radius:4px;background:rgba(255,255,255,.07);margin-top:4px}.rc-bar em{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#2BD48A,#47E3A0)}.rc-bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--sun,#FFD43B)}
+.rrs{display:flex;flex-direction:column;gap:6px}
+.rr{display:grid;grid-template-columns:28px minmax(0,1fr) auto minmax(0,.9fr);gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:var(--panel);border:1px solid var(--line)}
+.rr.r-L{border-color:rgba(255,90,110,.35);background:linear-gradient(90deg,rgba(255,90,110,.08),transparent 60%),var(--panel)}.rr.r-W{border-color:rgba(43,212,138,.25)}
+.rr-k{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-weight:900;font-size:13px}.r-L .rr-k{background:rgba(255,90,110,.2);color:#FF8A98}.r-W .rr-k{background:rgba(43,212,138,.2);color:#47E3A0}
+.rr-t{display:flex;flex-direction:column;min-width:0}.rr-t b{font-weight:600}.rr-t small{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.rr-p{display:flex;flex-direction:column;align-items:center}.rr-p b{font:800 20px/1 var(--f-display)}.rr-p small{font-size:10px;color:var(--muted)}
+.rr-r{font-size:12.5px;color:var(--soft)}
+.rec-hits>summary{list-style:none;cursor:pointer}.rec-hits>summary::-webkit-details-marker{display:none}.rec-hits>summary h2{display:inline-block}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-bottom:10px}
+.ln-c{padding:12px 14px;border-radius:16px;background:linear-gradient(160deg,rgba(143,162,255,.1),transparent 50%),var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.ln-h b{font:800 20px var(--f-display);text-transform:uppercase}.ln-h small{margin-left:8px;font-size:12px;color:var(--muted)}
+.ln-r{display:grid;grid-template-columns:120px auto minmax(0,1fr);gap:8px;align-items:baseline;font-size:12.5px}.ln-r span{color:var(--muted)}.ln-r b{font-family:'IBM Plex Mono',monospace}.ln-r small{color:var(--soft)}
+@media (max-width:640px){ .rr{grid-template-columns:24px minmax(0,1fr) auto} .rr-r{grid-column:2/-1} .ln-r{grid-template-columns:100px minmax(0,1fr)} .ln-r small{grid-column:1/-1} }
 </style>
 </head>
 <body>
 <header class="hdr" id="hdr"><div class="hdr-in">
   <div class="hdr-r1">
     <a class="brand" href="#" aria-label="Nati Picks home"><svg class="np-logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#FFD43B"/><g fill="#14172E" transform="translate(3.5 0) skewX(-9)"><path d="M12 46V18h6.8l9.6 15.4V18h6v28h-6.6L18 30.4V46z"/><path fill-rule="evenodd" d="M38.5 46V18h10.2c6 0 9.6 3.6 9.6 8.8s-3.6 8.9-9.6 8.9h-4.2V46zM44.5 23.2v7.3h3.9c2.5 0 3.9-1.4 3.9-3.65s-1.4-3.65-3.9-3.65z"/></g></svg><span class="brand-t"><span class="bn">Nati <span class="p">Picks</span></span><span class="tagline">They got our account. We got their playbook.</span></span></a>
-    <nav class="mainnav" aria-label="Main"><a href="#" data-nav="today">Today</a><a href="#live" data-nav="live">Live<span class="lbadge" id="liveBadge" hidden></span></a><a href="#playbook" data-nav="playbook" class="nav-pb">Playbook</a><a href="#parlays" data-nav="parlays">Parlays</a><a href="#players" data-nav="players">Players</a><a href="#upcoming" data-nav="upcoming">Upcoming</a></nav>
+    <nav class="mainnav" aria-label="Main"><a href="#" data-nav="today">Today</a><a href="#live" data-nav="live">Live<span class="lbadge" id="liveBadge" hidden></span></a><a href="#playbook" data-nav="playbook" class="nav-pb">Playbook</a><a href="#parlays" data-nav="parlays">Parlays</a><a href="#players" data-nav="players">Players</a><a href="#upcoming" data-nav="upcoming">Upcoming</a><a href="#record" data-nav="record" class="nav-rec">Ledger</a></nav>
     <button class="iconbtn" id="openSettings" type="button" aria-label="Settings">⚙</button>
   </div>
   <div class="hdr-r2">
@@ -3340,7 +3367,7 @@ const NPB = { on:false, odds:false, storage:false, stale:0, inflight:new Map(), 
     if (last && last.sig === sig) return; if (last && Date.now() - last.at < 10*60e3) return;
     if (!state.slates || !gameOf(R.g.id)) return;
     this.sent[R.g.id] = { sig, at:Date.now() };
-    fetch('/api/predictions', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ gid:R.g.id, model:MODEL_VERSION, wp:snap.wp, mkt:snap.mkt, feats:snap.feats, picks:(snap.picks || []).map(x => ({ id:x.id, label:x.label, p:x.p, dec:x.dec })) }) }).then(r => { if (!r.ok && r.status !== 409 && r.status !== 422) delete this.sent[R.g.id]; }).catch(() => { delete this.sent[R.g.id]; });
+    fetch('/api/predictions', { method:'POST', headers:{ 'content-type':'application/json' }, body:JSON.stringify({ gid:R.g.id, model:MODEL_VERSION, wp:snap.wp, mkt:snap.mkt, feats:snap.feats, picks:(snap.picks || []).map(x => ({ id:x.id, label:x.label, p:x.p, dec:x.dec, kind:x.kind, market:x.market, stat:x.stat, side:x.side, line:x.line, playerId:x.playerId, team:x.team, period:x.period })) }) }).then(r => { if (!r.ok && r.status !== 409 && r.status !== 422) delete this.sent[R.g.id]; }).catch(() => { delete this.sent[R.g.id]; });
   },
   async metrics(){ if (!this.on) return null; try { const r = await fetch('/api/metrics'); return r.ok ? await r.json() : null; } catch(e){ return null; } },
   async health(){ if (!this.on) return null; try { const r = await fetch('/api/health', { cache:'no-store' }); return r.ok ? await r.json() : null; } catch(e){ return null; } },
@@ -3491,14 +3518,16 @@ function calCat(x, R){
   return ({ spread:'g:spread', ml:'g:ml', total:'g:total' })[x.market] || 'g:other';
 }
 const calStore = () => store.get('np_calib', {});
-function calFactor(cat){
-  const s = calStore()[cat]; if (!s || s.n < 4) return 1;
+function calFactor(cat, sport){
+  // the server-wide record (LEARN) when it has more evidence than this device; per sport when there's enough of it
+  const L = (typeof LEARN !== 'undefined' && LEARN.cat) || {}, loc = calStore()[cat], sv = sport && L[sport + ':' + cat]?.n >= 15 ? L[sport + ':' + cat] : L[cat];
+  const s = sv && (!loc || sv.n >= loc.n) ? sv : loc; if (!s || s.n < 4) return 1;
   const avgP = s.sumP / s.n, k = 15;                    // 15 pseudo-results of "the model was right"
   return clamp((s.hits + k*avgP) / (s.sumP + k*avgP), 0.7, 1.1);
 }
 function applyCalibration(R){
   for (const c of R.cands){
-    const f = calFactor(calCat(c, R)); if (f === 1) continue;
+    const f = calFactor(calCat(c, R), R.g.sport); if (f === 1) continue;
     c.p = clamp(c.p * f, 0.01, 0.97); c.ev = c.p*(c.dec - 1) - (1 - c.p - (c.push || 0));
     c.quality = clamp(c.quality * clamp(f, 0.8, 1.04), 0, 1); c.calib = f;
     if (f < 0.95) c.flags = [...(c.flags || []), `This bet type has hit less often than expected lately, so its chance was lowered ${Math.round((1 - f)*100)}%.`];
@@ -4211,6 +4240,234 @@ function hitDots(R, c){
   return `<span class="hdots" title="Last ${v.length}: ${v.join(', ')} (line ${c.line})">${v.map(x => `<i class="${hit(x) ? 'h' : 'm'}"></i>`).join('')}</span>`;
 }
 
+/* ============================ THE LEDGER · weekly track record of NP's pregame calls and picks ============================
+   Source: the pregame predictions stored on NP's server (frozen at kickoff) and the final scores the server recorded.
+   Game picks are graded from the final score; player props from the official ESPN box score / match report.
+   Weeks run Monday–Sunday, New York time. Nothing is filtered out: every graded pick counts, misses included. */
+const REC = { rows:{}, grades:store.get('np_recg', {}), busy:false, err:null, loadedAt:0, week:null };
+const recDay = s => new Date(s + 'T12:00:00Z');
+const recIso = d => d.toISOString().slice(0, 10);
+function recMonday(dateStr){ const d = recDay(dateStr), w = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - w); return recIso(d); }
+const recAdd = (s, n) => { const d = recDay(s); d.setUTCDate(d.getUTCDate() + n); return recIso(d); };
+const recWeekLbl = m => { const a = recDay(m), b = recDay(recAdd(m, 6)), f = d => d.toLocaleDateString('en-US', { month:'short', day:'numeric', timeZone:'UTC' }); return `${f(a)} – ${f(b)}`; };
+async function recLoad(force){
+  if (!NPB.on){ REC.err = 'off'; return; }
+  if (REC.p) return REC.p; if (!force && Date.now() - REC.loadedAt < 5*60e3) return;
+  REC.busy = true; REC.err = null;
+  return (REC.p = (async () => { try { const to = recAdd(recMonday(todayLocal()), 6), from = recAdd(recMonday(todayLocal()), -7*9);
+    const r = await fetch(`/api/record?from=${from}&to=${to}`, { cache:'no-store' }), j = await r.json().catch(() => null);
+    if (!r.ok || !j) throw new Error((j && j.error) || 'HTTP ' + r.status);
+    if (j.configured === false) throw new Error('server storage is not set up');
+    REC.rows = {}; for (const x of j.rows) REC.rows[x.gid] = x; REC.loadedAt = Date.now();
+  } catch(e){ REC.err = e.message; } finally { REC.busy = false; REC.p = null; } })());
+}
+/* the pick's market, read from its stored fields or, for older rows, from its id: scope|period|market|entity|line|side */
+function recPick(x){
+  const p = String(x.id || '').split('|'), o = { ...x };
+  if (!o.market && p.length >= 6){ o.period = p[1]; o.market = p[2]; o.stat = p[2]; o.side = p[5]; o.line = p[4] === 'null' || p[4] === '' ? null : +p[4]; if (p[0] === 'player') o.playerId = p[3]; if (p[0] === 'team') o.team = p[3]; }
+  if (o.line != null) o.line = +o.line; return o;
+}
+const RES_TXT = { W:'Hit', L:'Miss', P:'Push', V:'Void' };
+function recGameGrade(x, r){
+  const hs = +r.home.score, as = +r.away.score; if (!isFinite(hs) || !isFinite(as)) return null;
+  if (x.period && x.period !== 'FG') return { res:'U', txt:'Partial-game market (not graded)' };
+  const fin = `Final ${r.away.abbr || 'Away'} ${as} – ${hs} ${r.home.abbr || 'Home'}`;
+  if (x.market === 'total'){ const t = hs + as; return { res:t === x.line ? 'P' : (x.side === 'over') === (t > x.line) ? 'W' : 'L', txt:`${t} total vs ${x.line} · ${fin}` }; }
+  if (/^(ml|spread|dnb)$/.test(x.market) && (x.side === 'home' || x.side === 'away')){ const m = x.side === 'home' ? hs - as : as - hs, adj = m + (x.market === 'spread' ? +x.line || 0 : 0);
+    if (x.market === 'ml' && m === 0) return { res:r.sport === 'soccer' ? 'L' : 'P', txt:`Draw · ${fin}` };
+    return { res:adj > 0 ? 'W' : adj === 0 ? 'P' : 'L', txt:fin }; }
+  if (x.market === 'ml' && x.side === 'draw') return { res:hs === as ? 'W' : 'L', txt:fin };
+  if (x.market === 'team_total' && (x.team === 'home' || x.team === 'away')){ const t = x.team === 'home' ? hs : as; return { res:t === x.line ? 'P' : (x.side === 'over') === (t > x.line) ? 'W' : 'L', txt:`${t} vs ${x.line} · ${fin}` }; }
+  if (x.market === 'btts'){ const y = hs > 0 && as > 0; return { res:(x.side === 'yes') === y ? 'W' : 'L', txt:fin }; }
+  return { res:'U', txt:'Market NP doesn\'t auto-grade yet' };
+}
+const REC_SOC = { goal_scorer_anytime:[6, 0.5], goals_2plus:[6, 1.5], assists:[7, 0.5], shots:[8, null], shots_on_target:[9, null], saves:[13, null] };
+async function recPlayerGrade(x, r){
+  const g = { id:r.gid, sport:r.sport, league:r.league, state:'post', home:{ id:r.home.id }, away:{ id:r.away.id } };
+  if (r.sport === 'soccer'){
+    const j = await fetchJSON(`${ESPN_SITE}soccer/${r.league}/summary?event=${r.gid}`, { ttl:30*864e5 });
+    const rows = [...soccerPlayerRows(j, r.home.id), ...soccerPlayerRows(j, r.away.id)], pr = rows.find(z => z[0] === String(x.playerId));
+    if (!rows.length) return null; if (!pr) return { res:'V', txt:'Did not play' };
+    if (x.stat === 'card' || x.stat === 'cards'){ const c = pr[10] + pr[11]; return { res:(c > 0) === (x.side !== 'under' && x.side !== 'no') ? 'W' : 'L', txt:c ? 'Booked' : 'No card' }; }
+    const m = REC_SOC[x.stat]; if (!m) return { res:'U', txt:'Market NP doesn\'t auto-grade yet' };
+    const v = pr[m[0]], line = m[1] ?? x.line; if (line == null) return { res:'U', txt:'No line stored' };
+    return { res:v === line ? 'P' : (x.side === 'under' || x.side === 'no') === (v < line) ? 'W' : 'L', txt:`${v} ${statLabel('soccer', x.stat).toLowerCase()} (line ${line}) · ${pr[4]}'` };
+  }
+  const D = await Providers.sportsData[0].detail(g); if (!D?.box || !Object.keys(D.box).length) return null;
+  if (/^(first_td|1st_td)$/.test(x.stat)) return { res:'U', txt:'First-TD markets aren\'t auto-graded' };
+  const st = x.stat === 'anytime_td' ? 'tds' : x.stat, b = D.box[x.playerId];
+  if (!b) return { res:'V', txt:'Did not play' };
+  const v = liveStat(D, x.playerId, st, r.sport); if (v == null) return { res:'U', txt:'Stat not in the box score' };
+  if (x.stat === 'anytime_td') return { res:(v > 0) === (x.side !== 'no') ? 'W' : 'L', txt:v ? `${v} TD${v > 1 ? 's' : ''}` : 'No TD' };
+  if (x.line == null) return { res:'U', txt:'No line stored' };
+  return { res:v === x.line ? 'P' : (x.side === 'under') === (v < x.line) ? 'W' : 'L', txt:`${fmt1(v)} ${statLabel(r.sport, st).toLowerCase()} (line ${x.line})` };
+}
+function recCall(r){
+  if (!r.wp || !r.outcome || r.outcome === 'void') return null;
+  const ks = ['home', 'away', ...(r.wp.draw != null ? ['draw'] : [])], side = ks.reduce((a, b) => (r.wp[b] ?? 0) > (r.wp[a] ?? 0) ? b : a);
+  if (r.outcome === 'draw' && r.wp.draw == null) return { side, p:r.wp[side], res:'P' };
+  return { side, p:r.wp[side], res:side === r.outcome ? 'W' : 'L' };
+}
+async function recGrade(rows, withProps){
+  const out = [];
+  await pool(rows, 4, async r => {
+    const final = r.status === 'final' && r.home.score !== '' && r.home.score != null, key = r.gid + '|' + (r.madeAt || 0);
+    const done = REC.grades[key]; if (done && (done.full || !withProps)){ out.push({ r, ...done }); return; }
+    const calls = recCall(r), picks = [];
+    for (const raw of (r.picks || []).slice(0, 3)){ const x = recPick(raw); let g = null;
+      if (final){ try { g = x.playerId ? (withProps ? await recPlayerGrade(x, r) : null) : recGameGrade(x, r); } catch(e){ g = null; } }
+      picks.push({ x, g }); }
+    const full = final && picks.every(p => p.g);
+    const item = { calls, picks, final, full }; if (full || (final && !withProps)) { REC.grades[key] = item; }
+    out.push({ r, ...item });
+  });
+  try { const ks = Object.keys(REC.grades); if (ks.length > 1500) for (const k of ks.slice(0, ks.length - 1500)) delete REC.grades[k]; store.set('np_recg', REC.grades); } catch(e){}
+  return out;
+}
+function recTally(items){
+  const c = { w:0, l:0, p:0, sumP:0, n:0, brier:0 }, k = { w:0, l:0, p:0, v:0, sumP:0, n:0, pr:0, units:0, pending:0 };
+  for (const it of items){
+    if (it.calls && it.calls.res !== 'P'){ c.n++; c.sumP += it.calls.p; c[it.calls.res === 'W' ? 'w' : 'l']++; c.brier += (it.calls.p - (it.calls.res === 'W' ? 1 : 0))**2; } else if (it.calls) c.p++;
+    for (const p of it.picks){ if (!p.g || p.g.res === 'U'){ if (!it.final || !p.g) k.pending++; continue; }
+      if (p.g.res === 'V'){ k.v++; continue; } if (p.g.res === 'P'){ k.p++; continue; }
+      k.n++; k.sumP += p.x.p; k[p.g.res === 'W' ? 'w' : 'l']++;
+      if (p.x.dec > 1){ k.pr++; k.units += p.g.res === 'W' ? p.x.dec - 1 : -1; } }
+  }
+  return { c, k };
+}
+const recPct = (w, n) => n ? Math.round(w/n*100) + '%' : '–';
+function recTrend(weeks){
+  const W = 1000, H = 170, pad = 30, bw = (W - pad*2)/weeks.length, y = v => H - 22 - v*(H - 40);
+  const bars = weeks.map((wk, i) => { const x = pad + i*bw, c = wk.t.c, k = wk.t.k, pc = c.n ? c.w/c.n : null, pk = k.n ? k.w/k.n : null;
+    return `<g>${pc != null ? `<rect x="${(x + bw*0.18).toFixed(1)}" y="${y(pc).toFixed(1)}" width="${(bw*0.3).toFixed(1)}" height="${(H - 22 - y(pc)).toFixed(1)}" rx="3" class="tb-c"><title>NP calls ${c.w}-${c.l} (${recPct(c.w, c.n)})</title></rect>` : ''}
+      ${pk != null ? `<rect x="${(x + bw*0.52).toFixed(1)}" y="${y(pk).toFixed(1)}" width="${(bw*0.3).toFixed(1)}" height="${(H - 22 - y(pk)).toFixed(1)}" rx="3" class="tb-k"><title>Top picks ${k.w}-${k.l} (${recPct(k.w, k.n)})</title></rect>` : ''}
+      <text x="${(x + bw/2).toFixed(1)}" y="${H - 6}" class="tb-x">${esc(recWeekLbl(wk.m).split(' – ')[0])}</text></g>`; }).join('');
+  return `<svg class="rec-trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weekly hit rate"><line x1="${pad}" x2="${W - pad}" y1="${y(0.5)}" y2="${y(0.5)}" class="tb-50"/><text x="${W - pad + 2}" y="${y(0.5) + 4}" class="tb-x">50%</text>${bars}</svg>
+    <div class="rec-leg"><span><i class="c"></i>NP calls</span><span><i class="k"></i>Top picks</span><span class="note">Pick a week above to open it</span></div>`;
+}
+function recRow(it, p){
+  const r = it.r, x = p ? p.x : null, res = p ? p.g.res : it.calls.res, side = p ? null : it.calls.side;
+  const label = p ? x.label : side === 'draw' ? 'Draw' : `${r[side].name} to win`, prob = p ? x.p : it.calls.p, txt = p ? p.g.txt : `Final ${r.away.abbr} ${r.away.score} – ${r.home.score} ${r.home.abbr}`;
+  const lg = t => t.logo ? `<img class="logo sm" src="${esc(t.logo)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+  return `<div class="rr r-${res}"><span class="rr-k">${res === 'W' ? '✓' : res === 'L' ? '✕' : '–'}</span><div class="rr-t"><b>${esc(label)}</b><small>${lg(r.away)} ${esc(r.away.abbr || r.away.name)} @ ${lg(r.home)} ${esc(r.home.abbr || r.home.name)} · ${esc(SPORT[r.sport]?.label || r.sport)} · ${esc(fmtDay(r.start))} · ${p ? 'top pick' : 'NP call'}</small></div>
+    <div class="rr-p"><b>${prob != null ? Math.round(prob*100) + '%' : '–'}</b><small>NP</small></div><div class="rr-r">${esc(txt)}${x?.dec > 1 ? ` · ${decToAm(x.dec)}` : ''}</div></div>`;
+}
+async function renderRecord(){
+  const hdr = (s) => dayBar('The Ledger', 'Every pregame call, graded against the final score · weeks run Mon–Sun ET', s);
+  if (!NPB.on){ paint(`${hdr([])}<div class="panel note empty-np">The Ledger reads NP's server, which stores each prediction before kickoff and grades it from the final score. Open NP from its Cloudflare address to see it.</div>`); return; }
+  if (!REC.loadedAt){ paint(`${hdr([])}<div class="panel loading"><span class="spin"></span>Pulling every graded call…</div>`); await recLoad(); if (location.hash !== '#record') return; }
+  if (REC.err && !REC.loadedAt){ paint(`${hdr([])}<div class="panel note err-np">NP hit a data snag loading the track record (${esc(REC.err)}). Try again in a moment.</div>`); return; }
+  if (REC.loadedAt && (LEARN.at || 0) < REC.loadedAt) try { npLearn(); } catch(e){}
+  const all = Object.values(REC.rows).filter(r => state.sport === 'all' || r.sport === state.sport);
+  const thisMon = recMonday(todayLocal()), weeks = [...Array(10).keys()].map(i => recAdd(thisMon, -7*i)).reverse();
+  if (!REC.week && REC.loadedAt) REC.week = all.some(r => recMonday(r.date) === thisMon && r.status === 'final') ? thisMon : recAdd(thisMon, -7);
+  const byWeek = m => all.filter(r => recMonday(r.date) === m);
+  const quick = await recGrade(all, false), qByWeek = m => quick.filter(it => recMonday(it.r.date) === m);
+  const wk = weeks.map(m => ({ m, t:recTally(qByWeek(m)), n:byWeek(m).length })).filter(w => w.n);
+  const sel = REC.week, selRows = byWeek(sel);
+  paint(`${hdr([])}<div class="panel loading"><span class="spin"></span>Grading ${plural(selRows.length, 'game')} from the box scores…</div>`);
+  const items = await recGrade(selRows, true); if (location.hash !== '#record') return;
+  const T = recTally(items), c = T.c, k = T.k;
+  const misses = [], hits = [];
+  for (const it of items){ if (it.calls && it.calls.res === 'L') misses.push([it, null, it.calls.p]); else if (it.calls && it.calls.res === 'W') hits.push([it, null, it.calls.p]);
+    for (const p of it.picks){ if (!p.g) continue; if (p.g.res === 'L') misses.push([it, p, p.x.p]); else if (p.g.res === 'W') hits.push([it, p, p.x.p]); } }
+  misses.sort((a, b) => b[2] - a[2]); hits.sort((a, b) => b[2] - a[2]);
+  const sports = [...new Set(items.map(it => it.r.sport))].map(sp => { const t = recTally(items.filter(it => it.r.sport === sp)); return { sp, t }; });
+  const pend = items.filter(it => !it.final).length;
+  const vs = (w, n, sumP) => n ? `${recPct(w, n)} hit vs ${Math.round(sumP/n*100)}% expected` : 'nothing graded yet';
+  paint(`${hdr([[`${c.w}-${c.l}`, 'NP calls'], [`${k.w}-${k.l}${k.p ? '-' + k.p : ''}`, 'top picks'], [misses.length, 'misses', misses.length ? 'on' : ''], [pend || null, 'pending']])}
+    <div class="rec-weeks">${wk.map(w => `<button type="button" data-recweek="${w.m}" aria-pressed="${w.m === sel}"><b>${esc(recWeekLbl(w.m))}</b><small>${w.t.c.n || w.t.k.n ? `${w.t.c.w}-${w.t.c.l} calls` : `${plural(w.n, 'game')}, pending`}</small></button>`).join('')}</div>
+    ${wk.length > 1 ? `<section class="sec"><div class="sechead"><h2><span class="kick">Week by week · hit rate</span>The Trend</h2></div><div class="panel">${recTrend(wk)}</div></section>` : ''}
+    <section class="sec"><div class="sechead"><h2><span class="kick">${esc(recWeekLbl(sel))}</span>The Scorecard</h2><button type="button" class="linkbtn" data-recrefresh>↻ Refresh</button></div>
+      <div class="rec-cards"><div class="rc"><span class="rc-k">🧭 NP calls · who wins</span><b>${c.w}-${c.l}</b><small>${vs(c.w, c.n, c.sumP)}${c.p ? ` · ${c.p} tie${c.p > 1 ? 's' : ''}` : ''}</small>${c.n ? `<i class="rc-bar"><em style="width:${(c.w/c.n*100).toFixed(0)}%"></em><u style="left:${(c.sumP/c.n*100).toFixed(0)}%"></u></i>` : ''}</div>
+        <div class="rc"><span class="rc-k">⭐ Top picks · best bets per game</span><b>${k.w}-${k.l}${k.p ? '-' + k.p : ''}</b><small>${vs(k.w, k.n, k.sumP)}${k.v ? ` · ${k.v} void (player didn't play)` : ''}</small>${k.n ? `<i class="rc-bar"><em style="width:${(k.w/k.n*100).toFixed(0)}%"></em><u style="left:${(k.sumP/k.n*100).toFixed(0)}%"></u></i>` : ''}</div>
+        <div class="rc"><span class="rc-k">💵 Units · priced picks only</span><b class="${k.units >= 0 ? 'pos' : 'neg'}">${k.pr ? `${k.units >= 0 ? '+' : ''}${k.units.toFixed(2)}u` : '–'}</b><small>${k.pr ? `1 unit flat on ${plural(k.pr, 'pick')} with a real price` : 'No graded picks had a real posted price'}</small></div></div>
+      <div class="note">The bar is the hit rate; the tick is what NP's own probabilities said to expect. Hitting close to the tick means NP's percentages are honest.</div>
+      ${sports.length > 1 ? `<div class="tablewrap"><table><thead><tr><th>Sport</th><th class="num">NP calls</th><th class="num">Top picks</th></tr></thead><tbody>${sports.map(s => `<tr><td>${esc(SPORT[s.sp]?.label || s.sp)}</td><td class="num">${s.t.c.w}-${s.t.c.l} (${recPct(s.t.c.w, s.t.c.n)})</td><td class="num">${s.t.k.w}-${s.t.k.l} (${recPct(s.t.k.w, s.t.k.n)})</td></tr>`).join('')}</tbody></table></div>` : ''}</section>
+    <section class="sec"><div class="sechead"><h2><span class="kick">The feedback loop · updated every 30 minutes</span>What NP Learned</h2></div>${learnHtml()}</section>
+    <section class="sec rec-miss"><div class="sechead"><h2><span class="kick">No hiding · most confident first</span>The Misses</h2><span class="note">${`${misses.length} miss${misses.length === 1 ? '' : 'es'}`}</span></div>
+      ${misses.length ? `<div class="rrs">${moreList('recm' + sel, misses.map(([it, p]) => recRow(it, p)), 12)}</div>` : `<div class="panel note">${c.n + k.n ? 'Clean week so far: nothing graded has missed.' : 'Nothing graded yet this week.'}</div>`}</section>
+    <section class="sec"><details class="rec-hits"${hits.length && !misses.length ? ' open' : ''}><summary><h2><span class="kick">Graded wins</span>The Hits · ${hits.length}</h2></summary><div class="rrs">${moreList('rech' + sel, hits.map(([it, p]) => recRow(it, p)), 12)}</div></details></section>
+    <div class="panel small method">How this works: when a game page is researched before kickoff, NP's server stores its call (who wins) and its top picks, then freezes them at kickoff. After the final, game picks are graded from the server's final score and player props from the official box score (a player who didn't play is void, the way books treat it). Games nobody researched before kickoff have no stored call, so they aren't in the Ledger. ${pend ? `${plural(pend, 'game')} this week ${pend === 1 ? 'is' : 'are'} not final yet.` : ''}</div>`);
+}
+/* a one-line record strip on Today: last week's NP calls, straight from the server's final scores */
+function recStrip(){
+  if (!NPB.on || !REC.loadedAt) return '';
+  const m = recAdd(recMonday(todayLocal()), -7), calls = Object.values(REC.rows).filter(r => recMonday(r.date) === m && (state.sport === 'all' || r.sport === state.sport)).map(recCall).filter(x => x && x.res !== 'P');
+  if (!calls.length) return '';
+  const w = calls.filter(x => x.res === 'W').length, l = calls.length - w, exp = calls.reduce((t, x) => t + x.p, 0)/calls.length;
+  return `<a class="rec-strip" href="#record"><span class="rs-k">📒 The Ledger · last week</span><b>${w}-${l}</b><span>NP calls · ${recPct(w, calls.length)} hit vs ${Math.round(exp*100)}% expected</span><em>${l ? `See the ${l} miss${l === 1 ? '' : 'es'} ›` : 'Open ›'}</em></a>`;
+}
+
+/* ============================ THE FEEDBACK LOOP · NP learns from its graded results ============================
+   Every time the Ledger loads (on open, then every 30 minutes while NP is open), NP re-learns from every graded
+   prediction on the server:
+   1. Confidence per sport: if its "70%" calls win 60% of the time, it fits a temperature that pulls its win
+      probabilities toward even (or pushes them out if it has been too timid). Fit by maximum likelihood on the
+      graded games, then shrunk toward "no change" until there are enough games (50 games ≈ half weight).
+   2. Trust in its own model vs the market, per sport: when NP's blended number has been losing to the market's
+      own no-vig number on the same games, its own model's share of the blend shrinks; when it beats the market, it grows a little.
+   3. Bet types: each pick category (spreads, totals, rushing props, TDs, …), per sport when there's enough of it,
+      is scaled by how often it has actually hit against what NP said (hard shrinkage, capped −30% / +10%).
+   The adjustments apply to every new analysis immediately, and the stored predictions stay raw so the
+   corrections never compound on themselves. */
+const LEARN = store.get('np_learn', { at:0, sport:{}, cat:{} });
+function npTemper(wp, T){
+  if (!wp || !T || Math.abs(T - 1) < 0.005) return wp;
+  const ks = ['home', 'away', ...(wp.draw != null ? ['draw'] : [])], e = ks.map(k => Math.pow(Math.max(1e-6, wp[k]), 1/T)), z = e.reduce((t, v) => t + v, 0), o = { ...wp };
+  ks.forEach((k, i) => o[k] = e[i]/z); return o;
+}
+function npLearn(){
+  const fin = Object.values(REC.rows).filter(r => r.status === 'final' && r.outcome && r.outcome !== 'void' && r.wp);
+  const sp = {}, cat = {}, addCat = (k, p, hit) => { const c = cat[k] || (cat[k] = { n:0, hits:0, sumP:0 }); c.n++; c.sumP += p; if (hit) c.hits++; };
+  for (const r of fin){
+    if (r.outcome === 'draw' && r.wp.draw == null) continue;
+    const s = sp[r.sport] || (sp[r.sport] = { games:[], both:[] }); s.games.push({ wp:r.wp, o:r.outcome }); if (r.mkt) s.both.push({ wp:r.wp, mkt:r.mkt, o:r.outcome });
+    const G = REC.grades[r.gid + '|' + (r.madeAt || 0)];
+    const picks = G ? G.picks : (r.picks || []).slice(0, 3).map(raw => { const x = recPick(raw); return { x, g:x.playerId ? null : recGameGrade(x, r) }; });
+    for (const pk of picks){ if (!pk.g || !/^[WL]$/.test(pk.g.res) || !(pk.x.p > 0)) continue; const c = calCat(pk.x, { idx:{} }); addCat(c, pk.x.p, pk.g.res === 'W'); addCat(r.sport + ':' + c, pk.x.p, pk.g.res === 'W'); }
+  }
+  const ll = (wp, o) => -Math.log(Math.max(1e-6, wp[o] ?? 1e-6));
+  const out = {};
+  for (const [k, s] of Object.entries(sp)){ const n = s.games.length; if (!n) continue;
+    let bestT = 1, best = Infinity; for (let T = 0.6; T <= 1.6001; T += 0.02){ const v = s.games.reduce((t, x) => t + ll(npTemper(x.wp, T), x.o), 0)/n; if (v < best){ best = v; bestT = T; } }
+    const w = n/(n + 50), T = 1 + (bestT - 1)*w, llRaw = s.games.reduce((t, x) => t + ll(x.wp, x.o), 0)/n;
+    const nb = s.both.length, d = nb ? s.both.reduce((t, x) => t + ll(x.wp, x.o) - ll(x.mkt, x.o), 0)/nb : 0;   // > 0: NP's blend did worse than the market alone
+    const share = clamp(1 - 8*d*nb/(nb + 40), 0.4, 1.25);
+    const fav = s.games.map(x => { const ks = ['home', 'away', ...(x.wp.draw != null ? ['draw'] : [])], f = ks.reduce((a, b) => x.wp[b] > x.wp[a] ? b : a); return { p:x.wp[f], hit:f === x.o }; });
+    out[k] = { n, T:+T.toFixed(3), fitT:+bestT.toFixed(2), llRaw, llT:s.games.reduce((t, x) => t + ll(npTemper(x.wp, T), x.o), 0)/n, nb, d, share:+share.toFixed(3), hit:fav.filter(x => x.hit).length/n, exp:fav.reduce((t, x) => t + x.p, 0)/n };
+  }
+  Object.assign(LEARN, { at:Date.now(), sport:out, cat, nGames:fin.length });
+  store.set('np_learn', LEARN);
+  return LEARN;
+}
+const learnT = sport => LEARN.sport?.[sport]?.T || 1;
+const learnShare = sport => LEARN.sport?.[sport]?.share || 1;
+/* background: reload the Ledger, grade recent player props a few at a time, re-learn; only while NP is open */
+async function npLearnLoop(){
+  try {
+    if (!NPB.on || document.hidden) return;
+    await recLoad(true); if (!REC.loadedAt) return; npLearn();
+    const recent = Object.values(REC.rows).filter(r => r.status === 'final' && (r.picks || []).some(x => recPick(x).playerId) && !(REC.grades[r.gid + '|' + (r.madeAt || 0)]?.full)).sort((a, b) => Date.parse(b.start) - Date.parse(a.start)).slice(0, 24);
+    for (let i = 0; i < recent.length; i += 4){ if (state.busy){ await new Promise(s => setTimeout(s, 4000)); } await recGrade(recent.slice(i, i + 4), true); }
+    npLearn(); jobRun('learn', true, `learned from ${LEARN.nGames} graded games`);
+    if (location.hash === '#record' || location.hash === '#method' || !location.hash || location.hash === '#') route(true);
+  } catch(e){ try { jobRun('learn', false, e.message); } catch(e2){} }
+}
+setTimeout(() => { npLearnLoop(); setInterval(npLearnLoop, 30*60e3); }, 20000);
+function learnHtml(){
+  const S = LEARN.sport || {}, ks = Object.keys(S);
+  if (!ks.length) return `<div class="panel note empty-np">NP hasn't graded enough of its own calls to learn from yet. The loop runs every time NP is open and gets sharper every week.</div>`;
+  const tw = T => Math.abs(T - 1) < 0.02 ? 'well calibrated, no change' : T > 1 ? `was overconfident → pulled ${Math.round((1 - 1/T)*100)}% toward even` : `was too timid → pushed ${Math.round((1/T - 1)*100)}% away from even`;
+  const cats = Object.entries(LEARN.cat || {}).filter(([k, s]) => !/^(nfl|nba|mlb|nhl|soccer):/.test(k) && s.n >= 4).sort((a, b) => b[1].n - a[1].n);
+  return `<div class="learn">${ks.map(k => { const s = S[k]; return `<div class="ln-c"><div class="ln-h"><b>${esc(SPORT[k]?.label || k)}</b><small>${s.n} graded calls</small></div>
+      <div class="ln-r"><span>Favorites hit</span><b>${Math.round(s.hit*100)}%</b><small>NP said ${Math.round(s.exp*100)}%</small></div>
+      <div class="ln-r"><span>Confidence</span><b>T ${s.T.toFixed(2)}</b><small>${esc(tw(s.T))}</small></div>
+      <div class="ln-r"><span>Trust in NP vs market</span><b>×${s.share.toFixed(2)}</b><small>${s.nb ? (s.d > 0 ? `market was sharper on ${s.nb} games → NP leans on it more` : `NP beat the market on ${s.nb} games → NP trusts itself a little more`) : 'no market prices to compare yet'}</small></div></div>`; }).join('')}</div>
+    ${cats.length ? `<div class="tablewrap"><table><thead><tr><th>Bet type</th><th class="num">Hit</th><th class="num">NP said</th><th>Now</th></tr></thead><tbody>${cats.map(([k, s]) => { const f = calFactor(k); return `<tr><td>${esc(CAL_LABEL[k] || k)}</td><td class="num">${s.hits}/${s.n} (${Math.round(s.hits/s.n*100)}%)</td><td class="num">${Math.round(s.sumP/s.n*100)}%</td><td>${f === 1 ? '<span class="note">Not enough results yet</span>' : f < 1 ? `<span class="pill bad">Lowered ${Math.round((1 - f)*100)}%</span>` : `<span class="pill strong">Raised ${Math.round((f - 1)*100)}%</span>`}</td></tr>`; }).join('')}</tbody></table></div>` : ''}
+    <div class="note">Last learned ${LEARN.at ? agoEl(LEARN.at) : 'never'} from ${LEARN.nGames || 0} graded games. Changes are shrunk hard until there's enough evidence, so one bad week can't wreck the model.</div>`;
+}
+
 const RESEARCH_NOTES = {
   '401872964': { at:'Oct 1, 2026, 2:45 PM ET', items:[
     'Line movement at several books: Pittsburgh opened -3 and is now -2.5; the total opened 37.5 and has risen to 38.5 (TheSpread, updated 2:09 PM ET).',
@@ -4368,7 +4625,7 @@ async function analyzeGame(g, { force = false, useOA = false, onStep = ()=>{} } 
   let soccer = null;
   if (sport === 'soccer'){ onStep('Reading recent match reports: form, players, corners, cards…'); try { soccer = await soccerContext(g, D); } catch(e){ dq.push({ lvl:'warn', t:'Recent soccer match stats could not be loaded.' }); } }
   onStep('Running the models and checking context…');
-  let npf = null; try { NPM.ensure(sport, g.league); npf = NPM.predict(g); if (npf) npf.q = npmQuality(npf, D, g); } catch(e){ npf = null; }
+  let npf = null; try { NPM.ensure(sport, g.league); npf = NPM.predict(g); if (npf) npf.q = Math.min(1.2, npmQuality(npf, D, g)*learnShare(sport)); } catch(e){ npf = null; }
   const gm = gameModel(g, D, book, { weather, soccer, npf });
   const R = { g, D, gm, book, idx, logs, pm:new Map(), tdInfo:{}, soccer, lineup, weather, sources, at:Date.now() };
   if (sport === 'soccer'){ try { soccerAttach(R); const n = (R.spl || []).length; dq.push({ lvl:n ? 'ok' : 'warn', t:n ? `Player data for ${plural(n, 'player')} from recent match reports; ${plural((R.sprops || []).length, 'player prop')} priced by NP.` : 'No player data in the recent match reports.' }); } catch(e){ console.warn('soccer players', e); } }
@@ -4385,7 +4642,7 @@ async function analyzeGame(g, { force = false, useOA = false, onStep = ()=>{} } 
   if (!isPlayable(g) && !isFinal(g)){ R.best = []; R.ranked = []; R.creative = []; R.sgps = {}; R.ladders = []; }
   if (live) applyLive(R); else if (g.state === 'pre' && isPlayable(g)) try { savePreSnap(R); } catch(e){}
   if (isFinal(g)) try { settleGame(R); } catch(e){}
-  R.wp = winProbs(R); R.wpMkt = marketWinProbs(R); R.model = MODEL_VERSION;
+  R.wpRaw = winProbs(R); R.wp = npTemper(R.wpRaw, learnT(sport)); R.wpMkt = marketWinProbs(R); R.model = MODEL_VERSION;   // learned confidence correction
   try { R.np = npPrediction(R); } catch(e){ R.np = null; console.warn('np prediction', e); }
   // recommendation protection: compare with the last run
   const prev = PREV[g.id]; R.changes = [];
@@ -4779,7 +5036,7 @@ const tiersGrid = (lists, ctx, opts = {}) => `<div class="tiers${opts.stack ? ' 
 
 /* ---------- header ---------- */
 function headerSync(){
-  const h = location.hash, week = isWeekish(), cur = isPB(h) ? 'playbook' : h === '#upcoming' ? 'upcoming' : (h === '#parlays' || h === '#week') ? 'parlays' : h === '#live' ? 'live' : (h === '#players' || h.startsWith('#p-') || h.startsWith('#gp-')) ? 'players' : /^#(g|r)-|^#health|^#method/.test(h) ? '' : 'today';
+  const h = location.hash, week = isWeekish(), cur = isPB(h) ? 'playbook' : h === '#upcoming' ? 'upcoming' : (h === '#parlays' || h === '#week') ? 'parlays' : h === '#live' ? 'live' : h === '#record' ? 'record' : (h === '#players' || h.startsWith('#p-') || h.startsWith('#gp-')) ? 'players' : /^#(g|r)-|^#health|^#method/.test(h) ? '' : 'today';
   const nLive = liveGamesInView().length, lb = $('#liveBadge'); if (lb){ lb.textContent = nLive; lb.hidden = !nLive; }
   const tk = $('#ticker'), allLive = filterLiveGames(state.allGames());
   if (tk){ tk.hidden = !allLive.length; const html = allLive.map(g => `<a class="tkc" href="#g-${g.id}"><span>${esc(SPORT[g.sport].icon)}</span><b>${esc(g.away.abbr)} ${esc(g.away.score ?? 0)}</b><b>${esc(g.home.abbr)} ${esc(g.home.score ?? 0)}</b><span class="note">${esc(g.statusText || '')}</span></a>`).join(''); if (tk.dataset.h !== html){ tk.innerHTML = html; tk.dataset.h = html; } }
@@ -4881,6 +5138,7 @@ function renderToday(){
     : !v.games.length ? '' : !v.open.length ? `<div class="panel note">Every game today has started or finished. Live picks are on the <a href="#live">Live</a> tab; future games are on <a href="#upcoming">Upcoming</a>.</div>`
     : `<div class="panel note">${res.length ? (nF ? 'Nothing matches the advanced filters.' : 'No pick clears our checks for today\'s remaining games. We don\'t force picks.') : '<span class="loading"><span class="spin"></span>Researching today\'s games…</span>'}</div>`;
   paint(`${dayBar('Game Day', `${fmtDayLong(Date.now())} · New York time`, [[v.games.length, 'games'], [v.live.length, 'live', v.live.length ? 'on' : ''], [v.finals.length, 'final'], [v.off.length || null, 'not played']])}
+    ${recStrip()}
     <div class="home">
     <div class="col-main">${npBoard(res)}<section class="sec" aria-labelledby="h-top"><div class="sechead"><h2 id="h-top"><span class="kick">Pregame · the top bets</span>The Hit List</h2><span class="note">${researching ? `<span class="spin sm"></span> Researching ${v.open.filter(g=>CACHE[g.id]).length} of ${v.open.length}…` : nF ? `${nF} filter${nF>1?'s':''} on · <button class="linkbtn" data-clearf>clear</button>` : 'Games not yet started · ranked on 8 checks'}</span></div>
       ${betsBody}${liveStrip()}
@@ -5512,6 +5770,7 @@ async function fillBackendPanels(){
 function renderMethod(){
   paint(`<a href="#" class="back">← Today</a>${dayBar('Under the Hood', 'How NP turns data into picks', [])}
     ${tabsHtml('method', [
+    ['learn','What NP learned', learnHtml()],
     ['lab','Model lab', npLab()],
     ['how','How it works', `<div class="stack small method">
       <p><b>Pipeline.</b> Ingest (ESPN + league feeds) → validate (bad records rejected and logged) → features (market lines, last-5 form, ESPN predictor, injuries, weather, player logs) → probability (score and stat distributions) → calibration (adjusted by this device's graded results) → qualification (8 checks) → edge (only with real prices) → evaluation (Brier, log loss, calibration, ROI on priced picks).</p>
@@ -6533,6 +6792,7 @@ function route(keepDrawer){
   else if (h.startsWith('#p-')){ const s = h.slice(3), i = s.indexOf('-'); renderPlayer(s.slice(0, i), decodeURIComponent(s.slice(i + 1))); }
   else if (h === '#method') renderMethod();
   else if (h === '#audit') renderAudit();
+  else if (h === '#record') renderRecord();
   else if (isPB(h)) renderPlaybook();
   else if (h === '#week' || h === '#parlays' || h === '#upcoming'){ renderWeekish(); if (!state.week.busy && (!state.week.loadedAt || Date.now() - state.week.loadedAt > 20*60000)) loadWeek(false); }
   else renderToday();
@@ -6565,6 +6825,8 @@ document.addEventListener('click', e => {
   const lt = e.target.closest('[data-lgtab]'); if (lt){ state.soccerTab = lt.dataset.lgtab; store.set('np_soctab', state.soccerTab); headerSync(); route(true); reload(false); if (isWeekish() || location.hash === '#players') loadWeek(false); return; }
   const nl = e.target.closest('[data-npload]'); if (nl){ const [sp, lg] = nl.dataset.npload.split('|'); NPM.ensure(sp, lg || null).finally(() => { if (location.hash === '#method') renderMethod(); });
     const tick = setInterval(() => { if (location.hash !== '#method' || !NPM.P[NPM.key(sp, lg || null)]){ clearInterval(tick); return; } const st = state.tabs?.method; renderMethod(); }, 1500); renderMethod(); return; }
+  const rw = e.target.closest('[data-recweek]'); if (rw){ REC.week = rw.dataset.recweek; renderRecord(); return; }
+  if (e.target.closest('[data-recrefresh]')){ REC.loadedAt = 0; npLearnLoop(); renderRecord(); return; }
   const gv = e.target.closest('[data-gview]'); if (gv){ state.gview = gv.dataset.gview; store.set('np_gview', state.gview); route(); return; }
   const bd = e.target.closest('[data-build]'); if (bd){ const legs = BUILDS[bd.dataset.build] || []; SD_JUST = bd.dataset.build; setTimeout(() => { SD_JUST = null; }, 1500); slipAddMany(legs); openSlip(); return; }
   const pg2 = e.target.closest('[data-pbgame]'); if (pg2){ state.pb.game = pg2.dataset.pbgame; store.set('np_pb', state.pb); renderPlaybook(); return; }
